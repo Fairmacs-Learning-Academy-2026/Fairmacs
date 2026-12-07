@@ -13,7 +13,6 @@ import {
 } from 'lucide-react';
 import { courseService } from '../services/courseService';
 import AssignedLearningCarousel from './AssignedLearningCarousel';
-import WelcomeBanner from './dashboard/WelcomeBanner';
 import LearningStreaks from './dashboard/LearningStreaks';
 import SmartLearningCard from './dashboard/SmartLearningCard';
 import LearningProgress from './dashboard/LearningProgress';
@@ -250,17 +249,6 @@ export default function Overview({
 
   return (
     <div className="employee-dashboard-shell animate-fade-in">
-      {/* ========================================================
-          PHASE 2: BALANCED APPLE LIQUID GLASS WELCOME HEADER
-          Always displayed at the top of the dashboard shell
-      ======================================================== */}
-      <WelcomeBanner
-        onOpenNotifications={() => {
-          if (setActiveTab) setActiveTab('notifications');
-          navigate('/notifications');
-        }}
-      />
-
       {/* ========================================================
           DASHBOARD STATE: LOADING SKELETON
       ======================================================== */}

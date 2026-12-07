@@ -60,10 +60,6 @@ export default function TestimonialsCarousel() {
       <div className="fla-container">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <Reveal className="max-w-xl">
-            <span className="inline-flex items-center gap-1.5 glass-pill rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0B5CAB]">
-              <MessageSquareQuote size={14} aria-hidden="true" />
-              Team Perspectives
-            </span>
             <h2 id="fla-testimonials-heading" className="fla-display-h2 mt-4">
               Designed around how logistics teams actually learn.
             </h2>

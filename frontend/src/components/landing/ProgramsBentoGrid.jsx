@@ -72,10 +72,6 @@ export default function ProgramsBentoGrid({ onSelectTrackForEnquiry, onSignInCli
     <section id="programs" aria-labelledby="fla-programs-heading" className="fla-section fla-wash-lilac z-10">
       <div className="fla-container">
         <Reveal className="max-w-2xl">
-          <span className="inline-flex items-center gap-1.5 glass-pill rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0B5CAB]">
-            <Layers size={13} aria-hidden="true" />
-            Role-Mapped Curriculum
-          </span>
           <h2 id="fla-programs-heading" className="fla-display-h2 mt-4">
             Practical logistics &amp; enterprise tracks built for real desks.
           </h2>

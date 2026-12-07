@@ -112,9 +112,10 @@ export function AuthProvider({ children }) {
   }, [token]);
 
   const loadEmployees = useCallback(async () => {
+    const roleUpper = String(user?.role || '').toUpperCase();
     if (
       !token ||
-      user?.role !== 'HR_ADMIN' ||
+      roleUpper !== 'HR_ADMIN' ||
       user?.mustChangePassword
     ) {
       return {
@@ -150,7 +151,7 @@ export function AuthProvider({ children }) {
   }, [token, user?.role, user?.mustChangePassword]);
 
   useEffect(() => {
-    if (user?.role === 'HR_ADMIN' && token && !user?.mustChangePassword) {
+    if (String(user?.role || '').toUpperCase() === 'HR_ADMIN' && token && !user?.mustChangePassword) {
       loadEmployees();
     }
   }, [user?.role, user?.mustChangePassword, token, loadEmployees]);
@@ -318,6 +319,50 @@ export function AuthProvider({ children }) {
     }
   };
 
+  const updateEmployee = async (empId, updatedEmpData) => {
+    try {
+      const updated = await hrAdminService.updateEmployee(empId, updatedEmpData);
+      const normalizedEmployee = normalizeEmployee(updated);
+      const targetKey = String(empId || '').trim().toUpperCase();
+
+      setUsersList((prev) =>
+        prev.map((employee) => {
+          const curId = String(employee.employeeId || employee.id || '').trim().toUpperCase();
+          if (curId !== targetKey) {
+            return employee;
+          }
+          return {
+            ...employee,
+            ...normalizedEmployee,
+            id: normalizedEmployee.employeeId || employee.id,
+            employeeId: normalizedEmployee.employeeId || employee.employeeId || employee.id,
+          };
+        })
+      );
+
+      setUser((prev) => {
+        if (!prev) return prev;
+        const selfId = String(prev.employeeId || prev.id || '').trim().toUpperCase();
+        if (selfId !== targetKey) return prev;
+        return {
+          ...prev,
+          ...normalizedEmployee,
+        };
+      });
+
+      return {
+        success: true,
+        employee: normalizedEmployee,
+      };
+    } catch (error) {
+      console.error('Update employee failed:', error);
+      return {
+        success: false,
+        message: error.message || 'Unable to update employee.',
+      };
+    }
+  };
+
   const importEmployees = async (file) => {
     try {
       const result = await hrAdminService.importEmployees(file);
@@ -405,6 +450,7 @@ export function AuthProvider({ children }) {
         changePassword,
 
         createEmployee,
+        updateEmployee,
         importEmployees,
         changeEmployeeStatus,
         resetUserPassword,

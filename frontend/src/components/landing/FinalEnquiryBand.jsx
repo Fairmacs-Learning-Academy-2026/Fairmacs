@@ -88,10 +88,6 @@ export default function FinalEnquiryBand({ preselectedTopic = '', onSignInClick 
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               {/* Left Copy Column */}
               <div className="lg:col-span-6">
-                <span className="inline-flex items-center gap-1.5 glass-pill rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0B5CAB]">
-                  <Mail size={13} aria-hidden="true" />
-                  Start a Cohort or Sign In
-                </span>
 
                 <h2 id="fla-enquiry-heading" className="fla-display-h2 mt-4">
                   Ready to elevate capability across your team?
@@ -101,15 +97,8 @@ export default function FinalEnquiryBand({ preselectedTopic = '', onSignInClick 
                   Request a guided Academy walkthrough, schedule a departmental training cohort, or jump straight into your employee workspace.
                 </p>
 
-                <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <MagneticButton variant="secondary" onClick={onSignInClick}>
-                    <LogIn size={16} aria-hidden="true" />
-                    <span>Already have credentials? Sign In</span>
-                  </MagneticButton>
-                </div>
-
                 <div className="mt-7 pt-6 border-t border-black/[0.07] text-xs sm:text-sm text-[#4A5058] space-y-1">
-                  <div className="font-bold text-[#1F2328]">Direct HR &amp; Academy Desk</div>
+                  <div className="font-bold text-[#1F2328]">Help Desk</div>
                   <div>
                     Email:{' '}
                     <a

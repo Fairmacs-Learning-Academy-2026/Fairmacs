@@ -99,19 +99,6 @@ export default function LandingNav({ onLoginClick, onPrimaryCtaClick }) {
               <LogIn size={15} aria-hidden="true" />
               <span>Login</span>
             </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onPrimaryCtaClick();
-              }}
-              className="hidden md:inline-flex fla-btn-primary !py-2.5 !px-5 text-sm"
-            >
-              <span>{SITE_CONTENT.brand.primaryCtaLabel}</span>
-              <ArrowRight size={15} aria-hidden="true" />
-            </button>
-
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}

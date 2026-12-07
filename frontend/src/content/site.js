@@ -26,11 +26,11 @@ export const SITE_CONTENT = {
     addressLine1: 'No.4/244, 1st street Noombal road, Sri Devi nagar, Kattupakkam',
     addressLine2: 'Poonamallee, Chennai, Tamil Nadu - 600077, India',
     fullAddress:
-      ' No.4/244, 1st street Noombal road, Sri Devi nagar, Kattupakkam, Poonamallee, Goparasanallur, Tamil Nadu 600077',
+      ' No.4/244, 1st street Noombal road, Sri Devi nagar, Kattupakkam, Poonamallee, Goparasanallur, Tamil Nadu - 600077',
     email: 'fla@fairmacs.com',
     phone: '',
     whatsappUrl: '',
-    linkedinUrl: '',
+    linkedinUrl: 'https://www.linkedin.com/company/fairmacs',
   },
 
   navLinks: [
@@ -41,7 +41,6 @@ export const SITE_CONTENT = {
   ],
 
   hero: {
-    eyebrow: 'Enterprise Learning for Global Logistics Teams',
     floatingChips: [
       { label: 'Role-mapped learning paths' },
       { label: 'Verifiable certificates' },
@@ -51,7 +50,6 @@ export const SITE_CONTENT = {
       ['decisions', 'across'],
       ['every', 'boundary.'],
     ],
-    highlightedWord: 'boundary.',
     subcopy:
       'Structured logistics curricula, watermarked SOP playbooks, live trainer cohorts, and verifiable certifications—built for Fairmacs teams across global freight, documentation, pricing, and compliance.',
     trustRow: [

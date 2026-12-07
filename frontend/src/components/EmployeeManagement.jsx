@@ -5,7 +5,6 @@ import {
   ArrowUpDown,
   Briefcase,
   CalendarDays,
-  Check,
   CheckCircle,
   Download,
   Eye,
@@ -300,6 +299,7 @@ export default function EmployeeManagement() {
   const {
     usersList = [],
     createEmployee,
+    updateEmployee,
     importEmployees,
     changeEmployeeStatus,
     resetUserPassword,
@@ -313,7 +313,6 @@ export default function EmployeeManagement() {
   const [statusFilter, setStatusFilter] = useState("ALL");
   const [viewMode, setViewMode] = useState("TABLE"); // "TABLE" | "CARDS"
   const [sortBy, setSortBy] = useState("NAME_ASC");
-  const [selectedIds, setSelectedIds] = useState([]);
 
   // Add / Edit Employee Modal state
   const [showModal, setShowModal] = useState(false);
@@ -633,6 +632,7 @@ export default function EmployeeManagement() {
       designation: formData.designation.trim(),
       level: isTrainer ? null : empPos,
       position: isTrainer ? null : empPos,
+      positionBand: isTrainer ? null : empPos,
       branch: formData.branch.trim() || "Corporate HQ",
       joiningDate: formData.joiningDate || null,
       status: formData.status,
@@ -644,8 +644,18 @@ export default function EmployeeManagement() {
     setIsSubmitting(true);
     try {
       if (editingEmployee) {
-        await hrAdminService.updateEmployee(getEmployeeId(editingEmployee), payload);
-        if (typeof loadEmployees === "function") await loadEmployees();
+        const targetEmpId = getEmployeeId(editingEmployee);
+        if (typeof updateEmployee === "function") {
+          const res = await updateEmployee(targetEmpId, payload);
+          if (res?.success === false) {
+            throw new Error(res.message || "Unable to update employee.");
+          }
+        } else {
+          await hrAdminService.updateEmployee(targetEmpId, payload);
+        }
+        if (typeof loadEmployees === "function") {
+          await loadEmployees();
+        }
         setNotice({ type: "success", message: "Employee details updated successfully." });
       } else {
         await createEmployee(payload);
@@ -809,24 +819,6 @@ export default function EmployeeManagement() {
       });
     } finally {
       setBusyEmployee("");
-    }
-  };
-
-  const toggleRowSelect = (id) => {
-    if (!id) return;
-    setSelectedIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
-  };
-
-  const toggleSelectAllVisible = () => {
-    const visibleIds = filteredUsers.map((u) => getEmployeeId(u)).filter(Boolean);
-    if (!visibleIds.length) return;
-    const allSelected = visibleIds.every((id) => selectedIds.includes(id));
-    if (allSelected) {
-      setSelectedIds((prev) => prev.filter((id) => !visibleIds.includes(id)));
-    } else {
-      setSelectedIds((prev) => Array.from(new Set([...prev, ...visibleIds])));
     }
   };
 
@@ -1365,19 +1357,6 @@ export default function EmployeeManagement() {
               {filteredUsers.length} of {overviewStats.total} accounts · sorted by{" "}
               <strong className="text-[#1F2328]">{currentSortLabel}</strong>
             </span>
-            {selectedIds.length > 0 && (
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#BFE3FF]/75 px-3 py-0.5 text-xs font-bold text-[#0B5CAB] emp-tabular">
-                <span>{selectedIds.length} selected</span>
-                <button
-                  type="button"
-                  onClick={() => setSelectedIds([])}
-                  aria-label="Clear selected rows"
-                  className="hover:underline"
-                >
-                  Clear
-                </button>
-              </span>
-            )}
           </div>
 
           <div className="flex items-center gap-2">
@@ -1426,21 +1405,6 @@ export default function EmployeeManagement() {
             <table className="emp-table">
               <thead>
                 <tr>
-                  <th style={{ width: 42 }}>
-                    <button
-                      type="button"
-                      onClick={toggleSelectAllVisible}
-                      aria-label="Select all visible employees"
-                      className={`flex h-5 w-5 items-center justify-center rounded-md border transition-colors duration-150 ${
-                        filteredUsers.length > 0 &&
-                        filteredUsers.every((u) => selectedIds.includes(getEmployeeId(u)))
-                          ? "bg-[#0B5CAB] border-[#0B5CAB] text-white"
-                          : "bg-white/85 border-black/20 text-transparent"
-                      }`}
-                    >
-                      <Check size={12} strokeWidth={3} />
-                    </button>
-                  </th>
                   <th>Employee</th>
                   <th>Position &amp; Role</th>
                   <th>Department &amp; Title</th>
@@ -1456,7 +1420,6 @@ export default function EmployeeManagement() {
                   const role = String(employee.role || "EMPLOYEE").toUpperCase();
                   const status = normaliseStatus(employee);
                   const busy = busyEmployee === id;
-                  const isSelected = selectedIds.includes(id);
                   const pal = getAvatarPalette(id || employee.name);
                   const roleStyle = roleBadgeStyle(role);
                   const stMeta = statusMeta(status);
@@ -1466,23 +1429,7 @@ export default function EmployeeManagement() {
                       : getEmployeePositionCode(employee) || "P2";
 
                   return (
-                    <tr key={id || employee.email} data-selected={isSelected ? "true" : "false"}>
-                      <td>
-                        <button
-                          type="button"
-                          onClick={() => toggleRowSelect(id)}
-                          aria-label={`Select ${employee.name || id}`}
-                          aria-pressed={isSelected}
-                          className={`flex h-5 w-5 items-center justify-center rounded-md border transition-colors duration-150 ${
-                            isSelected
-                              ? "bg-[#0B5CAB] border-[#0B5CAB] text-white"
-                              : "bg-white/85 border-black/20 text-transparent"
-                          }`}
-                        >
-                          <Check size={12} strokeWidth={3} />
-                        </button>
-                      </td>
-
+                    <tr key={id || employee.email}>
                       <td>
                         <div className="flex items-center gap-3 min-w-[210px]">
                           <div
@@ -1646,7 +1593,6 @@ export default function EmployeeManagement() {
               const role = String(employee.role || "EMPLOYEE").toUpperCase();
               const status = normaliseStatus(employee);
               const busy = busyEmployee === id;
-              const isSelected = selectedIds.includes(id);
               const pal = getAvatarPalette(id || employee.name);
               const roleStyle = roleBadgeStyle(role);
               const stMeta = statusMeta(status);
@@ -1658,7 +1604,6 @@ export default function EmployeeManagement() {
               return (
                 <article
                   key={id || employee.email || idx}
-                  data-selected={isSelected ? "true" : "false"}
                   style={{
                     animationDelay: `${Math.min(idx * 28, 240)}ms`,
                   }}
@@ -1666,15 +1611,12 @@ export default function EmployeeManagement() {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <button
-                        type="button"
-                        onClick={() => toggleRowSelect(id)}
-                        title="Select employee card"
+                      <div
                         style={{ backgroundColor: pal.bg, color: pal.text }}
                         className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-extrabold text-sm border-2 border-white shadow-xs"
                       >
-                        {isSelected ? <Check size={16} strokeWidth={3} /> : getInitials(employee.name)}
-                      </button>
+                        {getInitials(employee.name)}
+                      </div>
                       <div className="min-w-0">
                         <h3 className="text-sm font-bold text-[#1F2328] truncate">
                           {employee.name || "Unnamed employee"}
@@ -1834,10 +1776,6 @@ export default function EmployeeManagement() {
               {/* Pinned Header */}
               <div className="flex items-start justify-between gap-3 px-6 py-5 border-b border-black/[0.08] bg-white/80 shrink-0">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#0B5CAB]">
-                    <UserPlus size={14} />
-                    <span>{editingEmployee ? "Organization Account" : "New Employee"}</span>
-                  </div>
                   <h2
                     id="employee-modal-title"
                     className="text-xl font-extrabold text-[#1F2328] mt-0.5"
@@ -1933,10 +1871,6 @@ export default function EmployeeManagement() {
                   </div>
 
                   {!editingEmployee && (
-                    <div className="flex items-start gap-3 rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF]/90 p-4">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#BFE3FF] text-[#0B5CAB]">
-                        <ShieldCheck size={18} />
-                      </div>
                       <div className="flex-1 min-w-0">
                         <div className="text-xs font-extrabold text-[#0B5CAB] mb-1.5">
                           Initial Password
@@ -1953,19 +1887,8 @@ export default function EmployeeManagement() {
                             autoCorrect="off"
                           />
                         </div>
-                        <p className="mt-1.5 text-[11px] text-[#4A5058] leading-relaxed">
-                          Leave this blank and the employee gets the shared initial password set in System Settings (the same one used for bulk upload). Type a password only to give this one employee a different one (min 8 chars, upper, lower, number, symbol). Either way they must change it at first sign-in.
-                        </p>
                       </div>
-                    </div>
                   )}
-
-                  <div className="flex items-start gap-2.5 rounded-2xl border border-black/[0.07] bg-white/80 p-3.5 text-xs text-[#4A5058] leading-relaxed">
-                    <CalendarDays size={16} className="shrink-0 mt-0.5 text-[#0B5CAB]" />
-                    <div>
-                      <strong className="text-[#1F2328]">Position mapping:</strong> P0 Trainee, P1 Assistant, P2 Executive / Senior Executive, P3 Assistant Manager / Manager / Senior Manager, P4 Vice President. Trainers do not have a position.
-                    </div>
-                  </div>
                 </div>
 
                 {/* Pinned Footer */}
@@ -1987,12 +1910,10 @@ export default function EmployeeManagement() {
                       "Saving..."
                     ) : editingEmployee ? (
                       <>
-                        <CheckCircle size={15} />
                         <span>Save Changes</span>
                       </>
                     ) : (
                       <>
-                        <UserPlus size={15} />
                         <span>Create Employee</span>
                       </>
                     )}

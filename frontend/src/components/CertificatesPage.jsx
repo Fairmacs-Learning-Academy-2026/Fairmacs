@@ -276,32 +276,6 @@ export default function CertificatesPage({
 
         <div>
 
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              background: '#eff6ff',
-              color: '#0369a1',
-              padding: '0.35rem 0.75rem',
-              borderRadius: '20px',
-              fontSize: '0.78rem',
-              fontWeight: 700,
-              marginBottom: '0.75rem'
-            }}
-          >
-
-            <ShieldCheck
-              style={{
-                width: 15,
-                height: 15
-              }}
-            />
-
-            Fairmacs Learning Credentials
-
-          </div>
-
           <h1
             style={{
               margin: 0,
@@ -417,32 +391,6 @@ export default function CertificatesPage({
 
         <div>
 
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              background: '#eff6ff',
-              color: '#0369a1',
-              padding: '0.35rem 0.75rem',
-              borderRadius: '20px',
-              fontSize: '0.78rem',
-              fontWeight: 700,
-              marginBottom: '0.75rem'
-            }}
-          >
-
-            <ShieldCheck
-              style={{
-                width: 15,
-                height: 15
-              }}
-            />
-
-            Fairmacs Learning Credentials
-
-          </div>
-
           <h1
             style={{
               margin: 0,
@@ -453,51 +401,7 @@ export default function CertificatesPage({
           >
             My Certificates
           </h1>
-
-          <p
-            style={{
-              marginTop: '0.5rem',
-              color: '#64748b'
-            }}
-          >
-            Your certificates earned through successful
-            course completion.
-          </p>
-
         </div>
-
-
-        {/* Certificate count */}
-
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.5rem',
-            background: '#f0fdf4',
-            color: '#166534',
-            border: '1px solid #bbf7d0',
-            borderRadius: '10px',
-            padding: '0.65rem 1rem',
-            fontWeight: 700
-          }}
-        >
-
-          <Award
-            style={{
-              width: 18,
-              height: 18
-            }}
-          />
-
-          {certificates.length}{' '}
-
-          {certificates.length === 1
-            ? 'Certificate'
-            : 'Certificates'}
-
-        </div>
-
       </div>
 
 
@@ -585,46 +489,10 @@ export default function CertificatesPage({
 
                     <div
                       style={{
-                        width: 46,
-                        height: 46,
-                        borderRadius: '12px',
-                        background:
-                          'rgba(255,255,255,0.12)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center'
-                      }}
-                    >
-
-                      <Award
-                        style={{
-                          width: 25,
-                          height: 25,
-                          color: '#38bdf8'
-                        }}
-                      />
-
-                    </div>
-
-
-                    <div
-                      style={{
                         flex: 1,
                         minWidth: 0
                       }}
                     >
-
-                      <div
-                        style={{
-                          fontSize: '0.75rem',
-                          color: '#93c5fd',
-                          fontWeight: 700,
-                          textTransform:
-                            'uppercase'
-                        }}
-                      >
-                        Certificate
-                      </div>
 
                       <div
                         style={{
@@ -906,53 +774,6 @@ export default function CertificatesPage({
                       />
 
                       View
-
-                    </button>
-
-
-                    {/* DOWNLOAD / PRINT */}
-
-                    <button
-                      type="button"
-                      onClick={() =>
-                        handleDownload(
-                          certificate
-                        )
-                      }
-                      style={{
-                        flex: 1,
-                        display:
-                          'flex',
-                        alignItems:
-                          'center',
-                        justifyContent:
-                          'center',
-                        gap: '0.4rem',
-                        border:
-                          '1px solid #cbd5e1',
-                        background:
-                          'white',
-                        color:
-                          '#334155',
-                        borderRadius:
-                          '9px',
-                        padding:
-                          '0.65rem 0.75rem',
-                        fontWeight:
-                          700,
-                        cursor:
-                          'pointer'
-                      }}
-                    >
-
-                      <FileText
-                        style={{
-                          width: 16,
-                          height: 16
-                        }}
-                      />
-
-                      Download
 
                     </button>
 

@@ -337,26 +337,6 @@ export default function TrainerDashboard({ onSelectCourse }) {
         }}
       >
         <div style={{ minWidth: 0, position: 'relative', zIndex: 1 }}>
-          <div
-            style={{
-              fontSize: '0.74rem',
-              color: '#7DD3FC',
-              fontWeight: 800,
-              textTransform: 'uppercase',
-              letterSpacing: '0.08em',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              background: 'rgba(2, 132, 199, 0.25)',
-              border: '1px solid rgba(125, 211, 252, 0.35)',
-              padding: '0.24rem 0.75rem',
-              borderRadius: '20px',
-              marginBottom: '0.55rem',
-            }}
-          >
-            <GraduationCap size={13} />
-            Fairmacs Learning Academy • Trainer Workspace
-          </div>
           <h1
             style={{
               fontSize: 'clamp(1.4rem, 2.2vw, 1.85rem)',
@@ -391,29 +371,6 @@ export default function TrainerDashboard({ onSelectCourse }) {
             zIndex: 1,
           }}
         >
-          <button
-            type="button"
-            onClick={loadCourses}
-            disabled={isLoading}
-            title="Refresh dashboard data"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              background: 'rgba(255, 255, 255, 0.12)',
-              border: '1px solid rgba(255, 255, 255, 0.25)',
-              color: '#FFFFFF',
-              borderRadius: '10px',
-              padding: '0.62rem 0.95rem',
-              fontSize: '0.82rem',
-              fontWeight: 650,
-              cursor: 'pointer',
-              transition: 'background 0.18s ease',
-            }}
-          >
-            <RefreshCw size={14} className={isLoading ? 'spin' : ''} />
-            <span>Refresh</span>
-          </button>
 
           <button
             type="button"

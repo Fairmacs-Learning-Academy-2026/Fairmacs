@@ -54,15 +54,15 @@ const STATIC_ROUTE_META = {
     description: 'Submit departmental policies and monitor employee policy acknowledgements for your team.',
   },
   '/admin': {
-    title: `HR Operations Overview | ${BRAND_SUFFIX}`,
+    title: `People Operations | ${BRAND_SUFFIX}`,
     description: 'Organization-wide learning operations, compliance metrics, enrollment trends, and HR administration overview.',
   },
   '/hr': {
-    title: `HR Operations Overview | ${BRAND_SUFFIX}`,
+    title: `People Operations | ${BRAND_SUFFIX}`,
     description: 'Organization-wide learning operations, compliance metrics, enrollment trends, and HR administration overview.',
   },
   '/hr/overview': {
-    title: `HR Operations Overview | ${BRAND_SUFFIX}`,
+    title: `People Operations | ${BRAND_SUFFIX}`,
     description: 'Organization-wide learning operations, compliance metrics, enrollment trends, and HR administration overview.',
   },
   '/hr/employees': {
@@ -126,7 +126,7 @@ const STATIC_ROUTE_META = {
     description: 'Stay updated on course assignments, upcoming deadlines, policy reminders, and corporate announcements.',
   },
   '/profile': {
-    title: `My Employee Profile | ${BRAND_SUFFIX}`,
+    title: `My Profile | ${BRAND_SUFFIX}`,
     description: 'Manage your employee profile, emergency contacts, personal documents, and account security settings.',
   },
   '/drafts': {

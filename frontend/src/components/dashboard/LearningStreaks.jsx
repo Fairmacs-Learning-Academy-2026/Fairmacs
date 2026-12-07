@@ -303,22 +303,6 @@ export default function LearningStreaks() {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-          <div
-            style={{
-              width: '38px',
-              height: '38px',
-              borderRadius: '12px',
-              background: 'linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%)',
-              color: '#3478E5',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: '0 2px 8px rgba(52, 120, 229, 0.15)',
-              border: '1px solid rgba(52, 120, 229, 0.2)'
-            }}
-          >
-            <Sparkles size={20} />
-          </div>
           <div>
             <h2
               style={{

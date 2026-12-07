@@ -10,10 +10,6 @@ export default function LearningFormatsSection({ onChooseFormat }) {
     <section aria-labelledby="fla-formats-heading" className="fla-section fla-wash-mint z-10">
       <div className="fla-container">
         <Reveal className="text-center max-w-2xl mx-auto">
-          <span className="inline-flex items-center gap-1.5 glass-pill rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0B5CAB]">
-            <Sparkles size={13} aria-hidden="true" />
-            Delivery Formats &amp; Cohorts
-          </span>
           <h2 id="fla-formats-heading" className="fla-display-h2 mt-4">
             Structured for every stage of a Fairmacs career.
           </h2>

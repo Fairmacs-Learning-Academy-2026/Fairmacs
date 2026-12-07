@@ -152,13 +152,6 @@ export function MagneticButton({
       className={`relative ${baseClass} ${className}`.trim()}
       {...rest}
     >
-      {pulseRing && !reduced && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-1 rounded-full border border-[#0B5CAB]/35 animate-ping"
-          style={{ animationDuration: '2.8s' }}
-        />
-      )}
       <span ref={labelRef} className="inline-flex items-center gap-2">
         {children}
       </span>

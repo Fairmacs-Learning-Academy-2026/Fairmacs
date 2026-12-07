@@ -10,10 +10,6 @@ export default function FaqAccordion() {
     <section id="faq" aria-labelledby="fla-faq-heading" className="fla-section fla-wash-sky z-10">
       <div className="fla-container max-w-4xl">
         <Reveal className="text-center max-w-2xl mx-auto">
-          <span className="inline-flex items-center gap-1.5 glass-pill rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0B5CAB]">
-            <HelpCircle size={13} aria-hidden="true" />
-            Frequently Asked Questions
-          </span>
           <h2 id="fla-faq-heading" className="fla-display-h2 mt-4">
             Everything you need to know about the Academy.
           </h2>

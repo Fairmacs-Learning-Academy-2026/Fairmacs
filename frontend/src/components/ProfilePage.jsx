@@ -325,19 +325,6 @@ export default function ProfilePage() {
                   ID: {profile?.employeeId || '—'}
                 </span>
               </div>
-
-              {/* Profile Completion Meter */}
-              <div className="pt-2 flex items-center gap-3">
-                <div className="w-40 sm:w-56 h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700">
-                  <div
-                    className="h-full bg-gradient-to-r from-blue-500 to-emerald-500 transition-all duration-500"
-                    style={{ width: `${profile?.profileCompletionPercentage || 0}%` }}
-                  />
-                </div>
-                <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
-                  {profile?.profileCompletionPercentage || 0}% Complete
-                </span>
-              </div>
             </div>
           </div>
 

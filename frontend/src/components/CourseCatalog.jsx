@@ -982,11 +982,6 @@ export default function CourseCatalog({
                       {formatPosition(course.position || course.level)}
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#d97706', fontWeight: 700 }}>
-                      <Star style={{ width: 14, height: 14, fill: '#d97706' }} />
-                      {course.rating || '—'}
-                    </div>
-
                     <div style={{ marginLeft: 'auto', fontWeight: 600, color: '#0f172a' }}>
                       {moduleCount} {moduleCount === 1 ? 'Module' : 'Modules'}
                     </div>

@@ -7600,7 +7600,7 @@
   flex-shrink: 0;
 }
 
-/* Responsive Breakpoints for HR Operations Dashboard */
+/* Responsive Breakpoints for People Operations Dashboard */
 @media (max-width: 1360px) {
   .hr-ops-kpi-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

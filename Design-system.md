@@ -114,7 +114,7 @@ The navigation sidebar redefines spatial efficiency on web desktops:
 2. **Proximity Trigger:** Detects cursor proximity within an 8–16px threshold from the left viewport edge to smoothly expand the dock.
 3. **Body-Mounted Portal Tooltips:** Floating hover labels mount to `document.body` via `createPortal`, completely eliminating clipping from parent overflows.
 4. **Semantic Hover Motion:** Each navigation icon triggers a role-appropriate micro-interaction (e.g. slight bounce for notifications, smooth rotation for settings).
-5. **Direct Navigation Architecture:** Replaces monolithic tab states with 9 dedicated clean URLs for HR operations (`/hr/overview`, `/hr/courses`, `/hr/employees`, etc.).
+5. **Direct Navigation Architecture:** Replaces monolithic tab states with 9 dedicated clean URLs for People operations (`/hr/overview`, `/hr/courses`, `/hr/employees`, etc.).
 
 ---
 

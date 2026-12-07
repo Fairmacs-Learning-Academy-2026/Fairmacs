@@ -294,9 +294,6 @@ export default function HrSettingsPage() {
             <h1 style={{ fontSize: '1.45rem', fontWeight: 700, color: '#0F172A', margin: 0 }}>
               System Settings
             </h1>
-            <p style={{ fontSize: '0.8125rem', color: '#64748B', margin: '3px 0 0 0' }}>
-              Certificate, learning rules and employee onboarding. Only HR / Admin can view or change these.
-            </p>
           </div>
         </div>
 

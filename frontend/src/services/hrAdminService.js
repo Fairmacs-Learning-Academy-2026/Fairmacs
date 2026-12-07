@@ -71,7 +71,7 @@ export const hrAdminService = {
   },
 
   async getEmployees() {
-    return request("/employees");
+    return request("/employees", { cache: "no-store" });
   },
 
   async createEmployee(employee) {

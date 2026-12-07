@@ -120,8 +120,8 @@ export default function Sidebar({
           { id: 'reports', label: 'HR Analytics', icon: BarChart3, path: '/hr/reports', animType: 'chart-grow' },
           { id: 'certificates', label: 'Certificates', icon: Award, path: '/hr/certificates', animType: 'award-sparkle' },
           { id: 'announcements', label: 'Announcements', icon: Megaphone, path: '/hr/announcements', animType: 'bell-ring' },
-          { id: 'settings', label: 'System Settings', icon: Settings, path: '/hr/settings', animType: 'gear-rotate' },
-          { id: 'notifications', label: 'Notifications', icon: Bell, path: '/notifications', animType: 'bell-sway' }
+          { id: 'notifications', label: 'Notifications', icon: Bell, path: '/notifications', animType: 'bell-sway' },
+          { id: 'settings', label: 'System Settings', icon: Settings, path: '/hr/settings', animType: 'gear-rotate' }
         ];
       default:
         return [

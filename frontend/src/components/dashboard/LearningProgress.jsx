@@ -147,12 +147,9 @@ export default function LearningProgress({
                 <TrendingUp size={18} />
               </span>
               <h3 className="learning-progress-title">
-                Curriculum Progress & Learning Snapshot
+                Curriculum Progress
               </h3>
-            </div>
-            <p className="learning-progress-subtitle">
-              Authoritative course completion metrics across active and completed assignments
-            </p>
+            </div>  
           </div>
 
           <div className="learning-progress-header-actions">
@@ -263,7 +260,6 @@ export default function LearningProgress({
             <div className="snapshot-card-details">
               <div className="snapshot-card-value">{progressMetrics.completedCount}</div>
               <div className="snapshot-card-title">Completed Courses</div>
-              <div className="snapshot-card-desc">Satisfied curricula</div>
             </div>
           </div>
 
@@ -275,7 +271,6 @@ export default function LearningProgress({
             <div className="snapshot-card-details">
               <div className="snapshot-card-value">{progressMetrics.inProgressCount}</div>
               <div className="snapshot-card-title">In Progress</div>
-              <div className="snapshot-card-desc">Active learning</div>
             </div>
           </div>
 
@@ -287,7 +282,6 @@ export default function LearningProgress({
             <div className="snapshot-card-details">
               <div className="snapshot-card-value">{progressMetrics.notStartedCount}</div>
               <div className="snapshot-card-title">Not Started</div>
-              <div className="snapshot-card-desc">Pending inception</div>
             </div>
           </div>
 
@@ -299,7 +293,6 @@ export default function LearningProgress({
             <div className="snapshot-card-details">
               <div className="snapshot-card-value">{progressMetrics.totalAssigned}</div>
               <div className="snapshot-card-title">Total Assigned</div>
-              <div className="snapshot-card-desc">{progressMetrics.completionPercent}% Overall Completion</div>
             </div>
           </div>
         </div>

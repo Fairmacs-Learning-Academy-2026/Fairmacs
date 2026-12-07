@@ -935,7 +935,7 @@ public class EmployeeProfileService {
         notificationService.createNotificationSafely(
                 employee.getId(),
                 "Employment Status Changed",
-                "Your employment status has been changed to " + newStatus.name() + " by HR Operations.",
+                "Your employment status has been changed to " + newStatus.name() + " by People Operations.",
                 NotificationType.SYSTEM_ALERT,
                 NotificationPriority.HIGH,
                 "EMPLOYMENT_STATUS",

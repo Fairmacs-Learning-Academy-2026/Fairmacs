@@ -122,7 +122,10 @@ public class User {
     public void setDesignation(String designation) { this.designation = designation; }
 
     public String getLevel() { return level; }
-    public void setLevel(String level) { this.level = level; }
+    public void setLevel(String level) {
+        this.level = level;
+        this.positionBand = level;
+    }
 
     public String getPositionBand() {
         if (positionBand != null && !positionBand.isBlank()) return positionBand;
@@ -140,7 +143,10 @@ public class User {
     public void setReportingManagerId(Long reportingManagerId) { this.reportingManagerId = reportingManagerId; }
 
     public String getPosition() { return level; }
-    public void setPosition(String position) { this.level = position; }
+    public void setPosition(String position) {
+        this.level = position;
+        this.positionBand = position;
+    }
 
     public String getDepartment() { return department; }
     public void setDepartment(String department) { this.department = department; }

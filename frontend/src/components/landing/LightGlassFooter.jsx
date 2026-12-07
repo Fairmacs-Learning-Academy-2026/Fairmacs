@@ -42,10 +42,6 @@ export default function LightGlassFooter({ onNavigate }) {
                 </div>
               </div>
 
-              <p className="text-sm text-[#4A5058] leading-relaxed max-w-md">
-                Enterprise learning, operational freight curricula, confidential SOP governance, and verifiable credentials across Fairmacs.
-              </p>
-
               <address className="not-italic space-y-2 text-xs sm:text-sm text-[#4A5058]">
                 <div className="font-semibold text-[#1F2328]">
                   {SITE_CONTENT.brand.legalEntity}
@@ -99,7 +95,7 @@ export default function LightGlassFooter({ onNavigate }) {
             <div className="md:col-span-4 flex flex-col justify-between gap-6">
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[#1F2328] mb-3.5">
-                  Portals &amp; Governance
+                  Portal &amp; Governance
                 </h3>
                 <ul className="space-y-2.5 text-sm">
                   <li>
@@ -108,7 +104,7 @@ export default function LightGlassFooter({ onNavigate }) {
                       onClick={() => onNavigate('/login')}
                       className="font-semibold text-[#0B5CAB] hover:underline"
                     >
-                      Employee, Trainer &amp; HR Sign In →
+                      Sign In
                     </button>
                   </li>
                   <li>
@@ -153,7 +149,6 @@ export default function LightGlassFooter({ onNavigate }) {
             <span>
               © {year} {SITE_CONTENT.brand.legalEntity} All rights reserved.
             </span>
-            <span>{SITE_CONTENT.brand.name} · Daylight Edition</span>
           </div>
         </div>
       </div>

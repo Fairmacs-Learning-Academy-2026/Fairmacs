@@ -137,17 +137,6 @@ export default function WelcomeBanner({ onOpenNotifications }) {
                 </>
               )}
             </div>
-
-            {/* Time-Aware Greeting Heading */}
-            <h1 className="welcome-banner-heading">
-              <span className="welcome-banner-greeting-prefix">{greeting}, </span>
-              <span className="welcome-banner-greeting-name">{firstName}</span>
-            </h1>
-
-            {/* Supporting Message */}
-            <p className="welcome-banner-subtitle">
-              Welcome to Fairmacs Learning Academy! Track your active courses, level up your skills, and own your growth.
-            </p>
           </div>
         </div>
 

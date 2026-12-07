@@ -165,10 +165,14 @@ public class HrAdminService {
 
         if (selectedRole == Role.TRAINER) {
             user.setLevel(null);
+            user.setPositionBand(null);
         } else {
             String positionOrLevel = text(request.get("position"));
             if (positionOrLevel == null || positionOrLevel.isBlank()) {
                 positionOrLevel = text(request.get("level"));
+            }
+            if (positionOrLevel == null || positionOrLevel.isBlank()) {
+                positionOrLevel = text(request.get("positionBand"));
             }
             if (positionOrLevel == null || positionOrLevel.isBlank()) {
                 throw new IllegalArgumentException(
@@ -185,6 +189,7 @@ public class HrAdminService {
                 );
             }
             user.setLevel(positionOrLevel);
+            user.setPositionBand(positionOrLevel);
         }
 
         user.setDesignation(defaultText(request.get("designation"), "Executive"));
@@ -247,6 +252,7 @@ public class HrAdminService {
                 user.setRoleLabel(roleLabel(selectedRole));
                 if (selectedRole == Role.TRAINER) {
                     user.setLevel(null);
+                    user.setPositionBand(null);
                 }
             } catch (IllegalArgumentException ex) {
                 throw new IllegalArgumentException(
@@ -260,6 +266,9 @@ public class HrAdminService {
             if (positionOrLevel == null || positionOrLevel.isBlank()) {
                 positionOrLevel = text(request.get("level"));
             }
+            if (positionOrLevel == null || positionOrLevel.isBlank()) {
+                positionOrLevel = text(request.get("positionBand"));
+            }
             if (positionOrLevel != null && !positionOrLevel.isBlank()) {
                 String normalized = positionOrLevel.trim().toUpperCase();
                 if (normalized.startsWith("L") && normalized.length() == 2 && Character.isDigit(normalized.charAt(1))) {
@@ -269,6 +278,7 @@ public class HrAdminService {
                     throw new IllegalArgumentException("Invalid position. Allowed positions: P0, P1, P2, P3, P4.");
                 }
                 user.setLevel(normalized);
+                user.setPositionBand(normalized);
             }
         }
 
@@ -589,6 +599,7 @@ public class HrAdminService {
         response.put("name", user.getName());
         response.put("level", user.getLevel());
         response.put("position", user.getLevel());
+        response.put("positionBand", user.getPositionBand());
         response.put("email", user.getEmail());
         response.put("role", user.getRole() != null ? user.getRole().name() : "EMPLOYEE");
         response.put("roleLabel", user.getRoleLabel());
