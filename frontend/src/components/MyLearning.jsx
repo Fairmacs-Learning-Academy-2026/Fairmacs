@@ -309,18 +309,7 @@ export default function MyLearning({
         }}
       >
         <div>
-          <div
-            style={{
-              fontSize: '0.74rem',
-              fontWeight: 750,
-              color: '#0284c7',
-              textTransform: 'uppercase',
-              letterSpacing: 1,
-            }}
-          >
-            Learner Progression Lifecycle
-          </div>
-
+          
           <h1
             style={{
               fontSize: '1.45rem',
@@ -332,46 +321,6 @@ export default function MyLearning({
           >
             My Learning & Progress Hub
           </h1>
-        </div>
-
-        <div
-          style={{
-            display: 'flex',
-            gap: '0.65rem',
-            alignItems: 'center',
-          }}
-        >
-          <button
-            className="btn-secondary"
-            onClick={() => loadEnrollments(false)}
-            disabled={refreshing}
-          >
-            <RefreshCw
-              style={{
-                width: 16,
-                height: 16,
-                animation: refreshing
-                  ? 'spin 1s linear infinite'
-                  : undefined,
-              }}
-            />
-            Refresh
-          </button>
-
-          <button
-            className="btn-secondary"
-            onClick={onOpenCertificates}
-            style={{
-              background: 'rgba(236, 253, 245, 0.75)',
-              color: '#047857',
-              border: '1px solid rgba(167, 243, 208, 0.85)',
-              fontWeight: 700,
-              boxShadow: '0 2px 8px rgba(16, 185, 129, 0.1)',
-            }}
-          >
-            <Award style={{ width: 16, height: 16 }} />
-            My Digital Certificates
-          </button>
         </div>
       </div>
 

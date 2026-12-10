@@ -359,15 +359,15 @@ export default function AssignedLearningCarousel({
             const rawModuleCount = typeof course.moduleCount === 'number'
               ? course.moduleCount
               : (Array.isArray(course.modules)
-                  ? course.modules.length
-                  : (course.moduleCount != null ? Number(course.moduleCount) : 0));
+                ? course.modules.length
+                : (course.moduleCount != null ? Number(course.moduleCount) : 0));
             const moduleCount = Number.isFinite(rawModuleCount) && rawModuleCount >= 0 ? Math.floor(rawModuleCount) : 0;
 
             const rawLessonCount = typeof course.lessonCount === 'number'
               ? course.lessonCount
               : (Array.isArray(course.modules) && course.modules.length > 0
-                  ? course.modules.reduce((acc, m) => acc + (Array.isArray(m?.lessons) ? m.lessons.length : 0), 0)
-                  : (course.lessonCount != null ? Number(course.lessonCount) : 0));
+                ? course.modules.reduce((acc, m) => acc + (Array.isArray(m?.lessons) ? m.lessons.length : 0), 0)
+                : (course.lessonCount != null ? Number(course.lessonCount) : 0));
             const lessonCount = Number.isFinite(rawLessonCount) && rawLessonCount >= 0 ? Math.floor(rawLessonCount) : 0;
 
             const displayDuration = formatCourseDuration(course.duration, course.durationHours);
@@ -387,15 +387,13 @@ export default function AssignedLearningCarousel({
               >
                 {/* Full-card semantic article container */}
                 <article
-                  className={`assigned-course-hero-card cinematic-hero-card ${
-                    openingCourseId === (course.id || course.courseId || course.dbId)
+                  className={`assigned-course-hero-card cinematic-hero-card ${openingCourseId === (course.id || course.courseId || course.dbId)
                       ? 'carousel-card-opening'
                       : ''
-                  } ${
-                    initialCourseId === (course.id || course.courseId || course.dbId) && isActiveSlide
+                    } ${initialCourseId === (course.id || course.courseId || course.dbId) && isActiveSlide
                       ? 'carousel-return-settle'
                       : ''
-                  }`}
+                    }`}
                   aria-roledescription="slide"
                   aria-label={`Slide ${idx + 1} of ${totalCourses}: ${course.title || course.id}`}
                   onClick={(e) => {
@@ -421,10 +419,8 @@ export default function AssignedLearningCarousel({
                     <div className="cinematic-hero-scrim-gradient" />
                   </div>
 
-                  {/* CONTENT LAYOUT SPLIT */}
-                  <div className="carousel-card-split cinematic-card-split">
-                    {/* Left Column: Editorial Active Course Information */}
-                    <div className="carousel-card-info cinematic-info-col">
+                  {/* Editorial Active Course Information */}
+                  <div className="carousel-card-info cinematic-info-col">
                       {/* Top Badges Row */}
                       <div className="carousel-card-top-badges">
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
@@ -560,10 +556,9 @@ export default function AssignedLearningCarousel({
                       </div>
                     </div>
 
-                    {/* Hidden thumbnail anchor preserving compatibility */}
-                    <div className="carousel-card-thumb-area" style={{ display: 'none' }} aria-hidden="true">
-                      <CourseThumbnailImage course={course} alt="" className="carousel-card-thumb-img" />
-                    </div>
+                  {/* Hidden thumbnail anchor preserving compatibility */}
+                  <div className="carousel-card-thumb-area" style={{ display: 'none' }} aria-hidden="true">
+                    <CourseThumbnailImage course={course} alt="" className="carousel-card-thumb-img" />
                   </div>
                 </article>
               </div>
@@ -591,129 +586,129 @@ export default function AssignedLearningCarousel({
                 key={`preview-card-${isFront ? 'front' : 'back'}-${pCourse.id || pCourse.courseId || pCourse.dbId || pItem.index}`}
                 type="button"
                 className={`cinematic-preview-card ${isFront ? 'preview-card-front' : 'preview-card-back'}`}
-                  onClick={(e) => {
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleInteractionStart();
+                  setCurrentIndex(pItem.index);
+                  handleInteractionEnd();
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
                     e.stopPropagation();
                     handleInteractionStart();
                     setCurrentIndex(pItem.index);
+                    handleInteractionEnd();
+                  }
+                }}
+                aria-label={`Select course: ${pCourse.title || pCourse.id}`}
+                title={`View next: ${pCourse.title}`}
+                tabIndex={0}
+              >
+                {/* Card Background Image */}
+                <div className="cinematic-preview-media">
+                  <CourseThumbnailImage
+                    course={pCourse}
+                    alt=""
+                    className="cinematic-preview-img"
+                  />
+                  <div className="cinematic-preview-gradient" />
+                </div>
+
+                {/* Bottom Preview Metadata */}
+                <div className="cinematic-preview-info">
+                  <span className="cinematic-preview-dept-text">{pDept}</span>
+                  <h4 className="cinematic-preview-title-text" title={pCourse.title}>
+                    {pCourse.title}
+                  </h4>
+                  <div className="cinematic-preview-meta-row">
+                    <span className="cinematic-preview-code-tag">{pCourse.id || pCourse.courseId || 'CRS'}</span>
+                    {pProgress > 0 && (
+                      <span className="cinematic-preview-progress-pill">{pProgress}%</span>
+                    )}
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </aside>
+      )}
+
+      {/* BOTTOM MINIMAL GLASS CONTROLS CLUSTER */}
+      {totalCourses > 1 && (
+        <nav className="cinematic-controls-cluster" aria-label="Carousel slide controls">
+          {/* Prev Button */}
+          <button
+            type="button"
+            className="carousel-nav-btn carousel-nav-prev cinematic-nav-btn"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleInteractionStart();
+              handlePrev();
+              handleInteractionEnd();
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.stopPropagation();
+              }
+            }}
+            aria-label="Previous course"
+            title="Previous course"
+            tabIndex={0}
+          >
+            <ChevronLeft size={18} />
+          </button>
+
+          {/* Slide Index Dots */}
+          <div className="carousel-pagination-row cinematic-pagination-dots">
+            {courses.map((c, dotIdx) => {
+              const isActive = dotIdx === currentIndex;
+              return (
+                <button
+                  key={`dot-${c._key || c.id || dotIdx}`}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleInteractionStart();
+                    setCurrentIndex(dotIdx);
                     handleInteractionEnd();
                   }}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.stopPropagation();
-                      handleInteractionStart();
-                      setCurrentIndex(pItem.index);
-                      handleInteractionEnd();
                     }
                   }}
-                  aria-label={`Select course: ${pCourse.title || pCourse.id}`}
-                  title={`View next: ${pCourse.title}`}
+                  aria-label={`Go to slide ${dotIdx + 1} of ${totalCourses}`}
+                  aria-current={isActive ? 'true' : 'false'}
                   tabIndex={0}
-                >
-                  {/* Card Background Image */}
-                  <div className="cinematic-preview-media">
-                    <CourseThumbnailImage
-                      course={pCourse}
-                      alt=""
-                      className="cinematic-preview-img"
-                    />
-                    <div className="cinematic-preview-gradient" />
-                  </div>
-
-                  {/* Bottom Preview Metadata */}
-                  <div className="cinematic-preview-info">
-                    <span className="cinematic-preview-dept-text">{pDept}</span>
-                    <h4 className="cinematic-preview-title-text" title={pCourse.title}>
-                      {pCourse.title}
-                    </h4>
-                    <div className="cinematic-preview-meta-row">
-                      <span className="cinematic-preview-code-tag">{pCourse.id || pCourse.courseId || 'CRS'}</span>
-                      {pProgress > 0 && (
-                        <span className="cinematic-preview-progress-pill">{pProgress}%</span>
-                      )}
-                    </div>
-                  </div>
-                </button>
+                  className={`carousel-pagination-dot cinematic-dot ${isActive ? 'active' : ''}`}
+                />
               );
             })}
-          </aside>
-        )}
+          </div>
 
-        {/* BOTTOM MINIMAL GLASS CONTROLS CLUSTER */}
-        {totalCourses > 1 && (
-          <nav className="cinematic-controls-cluster" aria-label="Carousel slide controls">
-            {/* Prev Button */}
-            <button
-              type="button"
-              className="carousel-nav-btn carousel-nav-prev cinematic-nav-btn"
-              onClick={(e) => {
+          {/* Next Button */}
+          <button
+            type="button"
+            className="carousel-nav-btn carousel-nav-next cinematic-nav-btn"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleInteractionStart();
+              handleNext();
+              handleInteractionEnd();
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
                 e.stopPropagation();
-                handleInteractionStart();
-                handlePrev();
-                handleInteractionEnd();
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.stopPropagation();
-                }
-              }}
-              aria-label="Previous course"
-              title="Previous course"
-              tabIndex={0}
-            >
-              <ChevronLeft size={18} />
-            </button>
-
-            {/* Slide Index Dots */}
-            <div className="carousel-pagination-row cinematic-pagination-dots">
-              {courses.map((c, dotIdx) => {
-                const isActive = dotIdx === currentIndex;
-                return (
-                  <button
-                    key={`dot-${c._key || c.id || dotIdx}`}
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleInteractionStart();
-                      setCurrentIndex(dotIdx);
-                      handleInteractionEnd();
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.stopPropagation();
-                      }
-                    }}
-                    aria-label={`Go to slide ${dotIdx + 1} of ${totalCourses}`}
-                    aria-current={isActive ? 'true' : 'false'}
-                    tabIndex={0}
-                    className={`carousel-pagination-dot cinematic-dot ${isActive ? 'active' : ''}`}
-                  />
-                );
-              })}
-            </div>
-
-            {/* Next Button */}
-            <button
-              type="button"
-              className="carousel-nav-btn carousel-nav-next cinematic-nav-btn"
-              onClick={(e) => {
-                e.stopPropagation();
-                handleInteractionStart();
-                handleNext();
-                handleInteractionEnd();
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.stopPropagation();
-                }
-              }}
-              aria-label="Next course"
-              title="Next course"
-              tabIndex={0}
-            >
-              <ChevronRight size={18} />
-            </button>
-          </nav>
-        )}
+              }
+            }}
+            aria-label="Next course"
+            title="Next course"
+            tabIndex={0}
+          >
+            <ChevronRight size={18} />
+          </button>
+        </nav>
+      )}
     </section>
   );
 }

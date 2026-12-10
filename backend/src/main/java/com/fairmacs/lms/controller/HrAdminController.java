@@ -197,10 +197,14 @@ public class HrAdminController {
     @PreAuthorize("hasRole('HR_ADMIN')")
     public ResponseEntity<?> deactivateEmployee(@PathVariable String employeeId) {
         try {
-            return ResponseEntity.ok(hrAdminService.changeEmployeeStatus(employeeId, "INACTIVE"));
+            return ResponseEntity.ok(hrAdminService.deleteEmployee(employeeId));
         } catch (ResourceNotFoundException ex) {
             return ResponseEntity
                     .status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("success", false, "message", ex.getMessage()));
+        } catch (IllegalStateException ex) {
+            return ResponseEntity
+                    .status(HttpStatus.CONFLICT)
                     .body(Map.of("success", false, "message", ex.getMessage()));
         } catch (IllegalArgumentException ex) {
             return ResponseEntity

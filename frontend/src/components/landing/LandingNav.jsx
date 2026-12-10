@@ -71,8 +71,7 @@ export default function LandingNav({ onPrimaryCtaClick }) {
             <img
               src="/fairmacs-header-logo.png"
               alt="FAIRMACS — ACROSS ALL BOUNDARIES"
-              className="h-9 sm:h-10 w-auto object-contain block"
-              style={{ height: '38px', width: 'auto', display: 'block' }}
+              className="h-9 sm:h-12 w-auto object-contain block"
             />
           </button>
 

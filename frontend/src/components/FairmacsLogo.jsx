@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function FairmacsLogo({ height = 40, className = '', style = {} }) {
+export default function FairmacsLogo({ height, className = '', style = {} }) {
   return (
     <div
       className={`inline-flex items-center ${className}`}
@@ -9,13 +9,18 @@ export default function FairmacsLogo({ height = 40, className = '', style = {} }
       <img
         src="/fairmacs-header-logo.png"
         alt="FAIRMACS — ACROSS ALL BOUNDARIES"
-        style={{
-          height: height,
-          width: 'auto',
-          maxHeight: '100%',
-          objectFit: 'contain',
-          display: 'block'
-        }}
+        className={height ? 'w-auto object-contain block' : 'h-9 sm:h-12 w-auto object-contain block'}
+        style={
+          height
+            ? {
+                height,
+                width: 'auto',
+                maxHeight: '100%',
+                objectFit: 'contain',
+                display: 'block',
+              }
+            : undefined
+        }
       />
     </div>
   );

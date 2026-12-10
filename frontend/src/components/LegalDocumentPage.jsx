@@ -2,7 +2,6 @@ import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Building2, FileText, LogIn, Mail, MapPin, ShieldCheck } from 'lucide-react';
 import '../styles/landing-glass.css';
-import FairmacsEmblem from './FairmacsEmblem';
 import AmbientBackground from './landing/AmbientBackground';
 import LightGlassFooter from './landing/LightGlassFooter';
 
@@ -74,17 +73,14 @@ export default function LegalDocumentPage({ type = 'privacy' }) {
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="flex items-center gap-2.5 text-left"
+            className="flex items-center text-left rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5CAB]"
+            aria-label="Fairmacs — Across All Boundaries"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm border border-black/5">
-              <FairmacsEmblem size={21} fill="#0B5CAB" />
-            </span>
-            <span className="leading-tight">
-              <span className="block text-sm font-bold text-[#1F2328]">Fairmacs</span>
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4A5058]">
-                Learning Academy
-              </span>
-            </span>
+            <img
+              src="/fairmacs-header-logo.png"
+              alt="FAIRMACS — ACROSS ALL BOUNDARIES"
+              className="h-9 sm:h-12 w-auto object-contain block"
+            />
           </button>
 
           <div className="flex items-center gap-2">

@@ -798,9 +798,9 @@ export default function EmployeeManagement() {
   const handleDelete = async (employee) => {
     const id = getEmployeeId(employee);
     const confirmed = window.confirm(
-      `Deactivate ${
+      `Delete ${
         employee.name || id
-      } (${id})? This should preserve the employee's training and certificate history.`
+      } (${id})? This will permanently delete the entire employee record.`
     );
     if (!confirmed) return;
 
@@ -809,13 +809,13 @@ export default function EmployeeManagement() {
     try {
       await hrAdminService.deleteEmployee(id);
       if (typeof loadEmployees === "function") await loadEmployees();
-      setNotice({ type: "success", message: `${employee.name || id} was deactivated.` });
+      setNotice({ type: "success", message: `${employee.name || id} was permanently deleted.` });
     } catch (error) {
       setNotice({
         type: "error",
         message:
           error?.message ||
-          "Unable to deactivate employee. Confirm the backend DELETE endpoint is implemented.",
+          "Unable to delete employee record.",
       });
     } finally {
       setBusyEmployee("");
@@ -1555,8 +1555,8 @@ export default function EmployeeManagement() {
                           </button>
                           <button
                             type="button"
-                            title="Deactivate employee"
-                            aria-label={`Deactivate ${employee.name || id}`}
+                            title="Delete employee"
+                            aria-label={`Delete ${employee.name || id}`}
                             disabled={busy}
                             onClick={() => handleDelete(employee)}
                             className="emp-btn-glass !p-2 text-[#DC2626] disabled:opacity-50"
@@ -1649,8 +1649,8 @@ export default function EmployeeManagement() {
                       </button>
                       <button
                         type="button"
-                        title="Deactivate employee"
-                        aria-label={`Deactivate ${employee.name || id}`}
+                        title="Delete employee"
+                        aria-label={`Delete ${employee.name || id}`}
                         disabled={busy}
                         onClick={() => handleDelete(employee)}
                         className="emp-btn-glass !p-1.5 text-[#DC2626] disabled:opacity-50"

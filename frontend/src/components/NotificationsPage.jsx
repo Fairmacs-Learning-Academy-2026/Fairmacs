@@ -277,58 +277,7 @@ export default function NotificationsPage() {
       {/* ======================================================
           HEADER BANNER
       ====================================================== */}
-      <div
-        className="glass-panel"
-        style={{
-          padding: '1.5rem 1.75rem',
-          borderRadius: '22px',
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: '1rem'
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <div
-            style={{
-              width: 48,
-              height: 48,
-              borderRadius: '14px',
-              background: 'linear-gradient(135deg, #1677FF, #102A43)',
-              color: '#ffffff',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: '0 8px 20px rgba(22, 119, 255, 0.25)'
-            }}
-          >
-            <Bell style={{ width: 22, height: 22 }} />
-          </div>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-              <h1 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, color: '#102A43' }}>
-                Notification Centre
-              </h1>
-              <span
-                style={{
-                  background: unreadCount > 0 ? '#fee2e2' : '#dcfce7',
-                  color: unreadCount > 0 ? '#b91c1c' : '#15803d',
-                  fontSize: '0.75rem',
-                  fontWeight: 800,
-                  padding: '0.2rem 0.65rem',
-                  borderRadius: '999px'
-                }}
-              >
-                {unreadCount} Unread
-              </span>
-            </div>
-            <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.84rem', color: '#64748b' }}>
-              Course assignments, deadline reminders, assessment results, certificates, and compliance updates
-            </p>
-          </div>
-        </div>
-
+      <div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
           {isHrAdmin && (
             <>
@@ -372,24 +321,6 @@ export default function NotificationsPage() {
               </button>
             </>
           )}
-
-          <button
-            type="button"
-            onClick={fetchPage}
-            className="glass-button-secondary"
-            style={{
-              padding: '0.5rem 0.85rem',
-              borderRadius: '12px',
-              fontSize: '0.78rem',
-              fontWeight: 700,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.4rem'
-            }}
-          >
-            <RefreshCw style={{ width: 14, height: 14 }} />
-            Refresh
-          </button>
 
           {unreadCount > 0 && (
             <button

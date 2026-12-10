@@ -423,7 +423,7 @@ export default function Header({
           style={{ cursor: 'pointer' }}
           title="Fairmacs Learning Academy"
         >
-          <FairmacsLogo variant="default" height={38} />
+          <FairmacsLogo variant="default" />
         </div>
       </div>
 

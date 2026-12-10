@@ -10,6 +10,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,6 +39,9 @@ public class HrAdminService {
 
     @Autowired(required = false)
     private SystemSettingsService systemSettingsService;
+
+    @PersistenceContext
+    private EntityManager entityManager;
 
     private static final Logger log = LoggerFactory.getLogger(HrAdminService.class);
 
@@ -385,6 +390,73 @@ public class HrAdminService {
             return List.of();
         }
         return statusHistoryRepository.findByEmployeeIdOrderByEffectiveDateDescCreatedAtDesc(employeeId);
+    }
+
+    // =========================================================
+    // PERMANENTLY DELETE EMPLOYEE RECORD
+    // =========================================================
+
+    public Map<String, Object> deleteEmployee(String employeeId) {
+        if (employeeId == null || employeeId.isBlank()) {
+            throw new IllegalArgumentException("Employee ID is required.");
+        }
+
+        User user = userRepository
+                .findByEmployeeId(employeeId.trim())
+                .orElseThrow(() -> new ResourceNotFoundException("Employee", "employeeId", employeeId));
+
+        Long uid = user.getId();
+        String empCode = user.getEmployeeId();
+
+        if (entityManager != null && uid != null) {
+            entityManager.createNativeQuery("UPDATE users SET reporting_manager_id = NULL WHERE reporting_manager_id = :uid")
+                    .setParameter("uid", uid).executeUpdate();
+            entityManager.createNativeQuery("UPDATE courses SET created_by = NULL WHERE created_by = :uid")
+                    .setParameter("uid", uid).executeUpdate();
+            entityManager.createNativeQuery(
+                    "DELETE FROM lesson_progress WHERE enrollment_id IN (SELECT id FROM enrollments WHERE user_id = :uid)")
+                    .setParameter("uid", uid).executeUpdate();
+            entityManager.createNativeQuery("DELETE FROM enrollments WHERE user_id = :uid")
+                    .setParameter("uid", uid).executeUpdate();
+            entityManager.createNativeQuery("DELETE FROM quiz_attempts WHERE user_id = :uid")
+                    .setParameter("uid", uid).executeUpdate();
+            entityManager.createNativeQuery("DELETE FROM quiz_progress WHERE user_id = :uid")
+                    .setParameter("uid", uid).executeUpdate();
+            entityManager.createNativeQuery("DELETE FROM certificates WHERE user_id = :uid")
+                    .setParameter("uid", uid).executeUpdate();
+            entityManager.createNativeQuery("DELETE FROM training_session_targets WHERE user_id = :uid")
+                    .setParameter("uid", uid).executeUpdate();
+            entityManager.createNativeQuery("DELETE FROM notifications WHERE recipient_user_id = :uid")
+                    .setParameter("uid", uid).executeUpdate();
+            entityManager.createNativeQuery(
+                    "DELETE FROM policy_assignments WHERE employee_user_id = :uid " +
+                    "AND id NOT IN (SELECT policy_assignment_id FROM policy_acknowledgements)")
+                    .setParameter("uid", uid).executeUpdate();
+
+            entityManager.flush();
+            entityManager.clear();
+
+            try {
+                userRepository.deleteById(uid);
+                userRepository.flush();
+            } catch (RuntimeException ex) {
+                throw new IllegalStateException(
+                        "Cannot delete employee '" + empCode + "' because immutable compliance or policy records reference this account.",
+                        ex
+                );
+            }
+        } else {
+            userRepository.delete(user);
+        }
+
+        log.info("Permanently deleted employee record '{}'.", empCode);
+
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("success", true);
+        response.put("deleted", true);
+        response.put("employeeId", empCode);
+        response.put("message", "Employee record permanently deleted.");
+        return response;
     }
 
     // =========================================================

@@ -1708,7 +1708,8 @@ export default function CourseViewer({
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     Object.assign(iframe.style, {
       width: '100%',
-      height: '420px',
+      height: '100%',
+      display: 'block',
       border: '0',
       background: '#000'
     });
