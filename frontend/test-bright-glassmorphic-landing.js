@@ -102,7 +102,7 @@ const empCss = fs.readFileSync(path.join(__dirname, 'src', 'styles', 'employee-d
 assert(!empCss.includes('transition: all'), 'Prohibited transition: all in employee-directory-glass.css');
 assert(empJsx.includes('viewMode === "TABLE"') && empJsx.includes('viewMode === "CARDS"'), 'Missing Table/Cards view switcher');
 assert(empJsx.includes('Accounts by positions') && empJsx.includes('"P0"') && empJsx.includes('"P4"'), 'Missing Accounts by positions P0-P4 Bento card');
-assert(!empJsx.includes('Profile Readiness') && empJsx.includes('View Profile') && empJsx.includes('Emergency Contacts'), 'Missing View Profile dossier modal or lingering Profile Readiness');
+assert(!empJsx.includes('Profile Readiness') && empJsx.includes('View Profile') && empJsx.includes('Emergency Contacts'), 'Missing View Profile details modal or lingering Profile Readiness');
 assert(empJsx.includes('createPortal'), 'Modals must portal to document.body');
-console.log('[PASS] 6. HR Employee Accounts P0-P4 Positions Bento, View Profile Dossier, & Table/Cards UI verified.');
+console.log('[PASS] 6. HR Employee Accounts P0-P4 Positions Bento, View Profile Details, & Table/Cards UI verified.');
 console.log('=============================================================================');

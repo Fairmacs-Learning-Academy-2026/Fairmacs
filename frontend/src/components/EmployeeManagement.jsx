@@ -1409,7 +1409,7 @@ export default function EmployeeManagement() {
                   <th>Position &amp; Role</th>
                   <th>Department &amp; Title</th>
                   <th>Status</th>
-                  <th>Employee Dossier</th>
+                  <th>Employee Details</th>
                   <th>Branch / Joined</th>
                   <th style={{ textAlign: "right" }}>Actions</th>
                 </tr>
@@ -2025,7 +2025,7 @@ export default function EmployeeManagement() {
                 </div>
               </div>
 
-              {/* Scrollable Dossier Content */}
+              {/* Scrollable Details Content */}
               <div className="emp-modal-scroll-body px-6 py-5 space-y-5">
                 {profileLoading && (
                   <div className="rounded-2xl border border-black/[0.06] bg-white/80 p-5 text-xs font-semibold text-[#575E68] flex items-center gap-2.5">

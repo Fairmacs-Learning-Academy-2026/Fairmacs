@@ -38,9 +38,13 @@ export const SITE_CONTENT = {
   },
 
   about: {
-    heading: 'One company. One system. One standard.',
+    headingLines: [
+      'One company.',
+      'One system.',
+      'One standard.',
+    ],
     paragraphs: [
-      'The Fairmacs Group of Companies was founded in 1956, and its Logistics wing was established in 1989. Today we are experienced freight forwarders and consolidators with offices and dedicated partners across the world, offering complete door-to-door services through one company and one system network.',
+      'The Fairmacs Group of Companies was founded in 1956 and its Logistics wing was established in 1989. Today we are experienced freight forwarders and consolidators with offices and dedicated partners across the world, offering complete door-to-door services through one company and one system network.',
       'That network works because our people share one way of working. The Academy exists to build that shared understanding, giving every employee a clear path to learn the processes, documentation, compliance rules and customer practices that make Fairmacs reliable.',
     ],
   },
@@ -120,15 +124,6 @@ export const SITE_CONTENT = {
         image: '/images/services/warehousing-distribution.jpg',
         imageAlt: 'Modern logistics warehouse interior with organized high-bay pallet racking',
         to: '/services/warehousing-and-distribution',
-      },
-      {
-        id: 'india-ftwz',
-        title: 'India Free Trade Warehousing Zone',
-        description:
-          'Learn how free trade warehousing supports flexible storage and distribution for international trade.',
-        image: '/images/services/warehousing-distribution.jpg',
-        imageAlt: 'Free trade warehousing and international cargo distribution facility',
-        to: '/services/india-free-trade-warehousing-zone',
       },
     ],
   },
@@ -333,17 +328,6 @@ export const SITE_CONTENT = {
           ],
         },
       ],
-    },
-    'india-free-trade-warehousing-zone': {
-      slug: 'india-free-trade-warehousing-zone',
-      title: 'India Free Trade Warehousing Zone',
-      subtitle: 'Flexible free trade storage and distribution',
-      image: '/images/services/warehousing-distribution.jpg',
-      imageAlt: 'Free trade warehousing and international cargo distribution facility',
-      introParagraphs: [
-        'Learn how free trade warehousing supports flexible storage and distribution for international trade.',
-      ],
-      sections: [],
     },
   },
 

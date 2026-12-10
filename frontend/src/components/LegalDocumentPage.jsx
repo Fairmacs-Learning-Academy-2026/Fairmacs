@@ -109,18 +109,10 @@ export default function LegalDocumentPage({ type = 'privacy' }) {
       </header>
 
       <main className="relative z-10 mx-auto w-full max-w-4xl flex-1 px-4 sm:px-6 py-12 sm:py-16">
-        <span className="inline-flex items-center gap-2 glass-pill rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#0B5CAB]">
-          {isPrivacy ? <ShieldCheck size={14} /> : <FileText size={14} />}
-          <span>{isPrivacy ? 'Data Protection & Governance' : 'Platform Governance'}</span>
-        </span>
-
+        
         <h1 className="fla-display-h1 !text-4xl sm:!text-5xl mt-4">
           {isPrivacy ? 'Privacy Policy' : 'Terms of Use'}
         </h1>
-
-        <p className="mt-3 text-sm text-[#4A5058]">
-          Effective Date: January 1, 2026 · Fairmacs Shipping &amp; Transport Services Pvt. Ltd.
-        </p>
 
         {/* Document Switcher */}
         <div className="mt-6 inline-flex rounded-full glass-pill p-1">
@@ -154,10 +146,6 @@ export default function LegalDocumentPage({ type = 'privacy' }) {
         </div>
 
         <section className="mt-8 glass glass--strong p-6 sm:p-8 bg-white/80">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B5CAB]">
-            <Building2 size={16} aria-hidden="true" />
-            <span>Corporate &amp; Data Governance Contact</span>
-          </div>
           <h2 className="fla-display-h3 mt-2">
             Fairmacs Shipping &amp; Transport Services Pvt. Ltd.
           </h2>

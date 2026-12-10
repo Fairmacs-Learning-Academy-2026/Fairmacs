@@ -13,7 +13,11 @@ export default function AboutAndVisionSection() {
         <div className="fla-container">
           <div className="max-w-[70ch]">
             <h2 id="fla-about-heading" className="fla-display-h2">
-              {SITE_CONTENT.about.heading}
+              {SITE_CONTENT.about.headingLines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
             </h2>
             <div className="mt-5 space-y-4">
               {SITE_CONTENT.about.paragraphs.map((paragraph, index) => (
