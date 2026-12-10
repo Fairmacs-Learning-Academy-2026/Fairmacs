@@ -15,7 +15,7 @@ export default function EducationalOrgJsonLd() {
     '@type': 'EducationalOrganization',
     name: SITE_CONTENT.brand.name,
     legalName: SITE_CONTENT.brand.legalEntity,
-    description: SITE_CONTENT.hero.subcopy,
+    description: SITE_CONTENT.hero.paragraph,
     url: origin,
     logo: `${origin}/fairmacs-logo-square.png`,
     email: SITE_CONTENT.contact.email,

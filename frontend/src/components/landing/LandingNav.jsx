@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, LogIn, Menu, X } from 'lucide-react';
-import FairmacsEmblem from '../FairmacsEmblem';
+import { Menu, X } from 'lucide-react';
 import { SITE_CONTENT } from '../../content/site';
 import { ease, usePrefersReducedMotion } from './motionHooks';
 
-export default function LandingNav({ onLoginClick, onPrimaryCtaClick }) {
+export default function LandingNav({ onPrimaryCtaClick }) {
   const reduced = usePrefersReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -46,17 +45,17 @@ export default function LandingNav({ onLoginClick, onPrimaryCtaClick }) {
           ? undefined
           : {
               opacity: mounted ? 1 : 0,
-              transform: mounted ? 'translate3d(0, 0, 0)' : 'translate3d(0, -22px, 0)',
-              transition: `opacity 480ms ${ease.out} 80ms, transform 480ms ${ease.out} 80ms`,
+              transform: mounted ? 'translate3d(0, 0, 0)' : 'translate3d(0, -16px, 0)',
+              transition: `opacity 420ms ${ease.out} 60ms, transform 420ms ${ease.out} 60ms`,
             }
       }
-      className="sticky top-0 z-40 w-full fla-safe-top px-3 sm:px-6"
+      className="sticky top-0 z-40 w-full fla-safe-top px-4 sm:px-6"
     >
       <div
-        className={`mx-auto max-w-[1240px] rounded-full border transition-all duration-300 ${
+        className={`mx-auto max-w-[1200px] rounded-full border transition-all duration-300 ${
           scrolled
             ? 'glass glass--strong px-4 sm:px-6 py-2.5 shadow-lg'
-            : 'glass px-4 sm:px-6 py-3.5'
+            : 'glass px-4 sm:px-6 py-3'
         }`}
       >
         <div className="flex items-center justify-between gap-3">
@@ -64,7 +63,7 @@ export default function LandingNav({ onLoginClick, onPrimaryCtaClick }) {
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })}
-            className="flex items-center text-left rounded-full focus:outline-none"
+            className="flex items-center text-left rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5CAB]"
             aria-label="Fairmacs — Across All Boundaries"
           >
             <img
@@ -75,7 +74,7 @@ export default function LandingNav({ onLoginClick, onPrimaryCtaClick }) {
             />
           </button>
 
-          {/* Desktop 4 Navigation Links */}
+          {/* Desktop Navigation Links */}
           <nav aria-label="Primary sections" className="hidden lg:flex items-center gap-1">
             {SITE_CONTENT.navLinks.map((link) => (
               <button
@@ -89,27 +88,17 @@ export default function LandingNav({ onLoginClick, onPrimaryCtaClick }) {
             ))}
           </nav>
 
-          {/* Sticky Mobile Login CTA + Desktop Primary CTA + Hamburger */}
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onLoginClick}
-              className="fla-btn-secondary !py-2 !px-3.5 text-xs sm:text-sm"
-            >
-              <LogIn size={15} aria-hidden="true" />
-              <span>Login</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              aria-expanded={mobileOpen}
-              aria-controls="fla-mobile-nav-drawer"
-              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="lg:hidden flex h-10 w-10 items-center justify-center rounded-full bg-white/75 border border-white/90 text-[#1F2328]"
-            >
-              {mobileOpen ? <X size={19} /> : <Menu size={19} />}
-            </button>
-          </div>
+          {/* Mobile Hamburger Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="fla-mobile-nav-drawer"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="lg:hidden flex h-11 w-11 items-center justify-center rounded-full bg-white/75 border border-white/90 text-[#1F2328] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5CAB]"
+          >
+            {mobileOpen ? <X size={19} /> : <Menu size={19} />}
+          </button>
         </div>
       </div>
 
@@ -117,31 +106,29 @@ export default function LandingNav({ onLoginClick, onPrimaryCtaClick }) {
       {mobileOpen && (
         <div
           id="fla-mobile-nav-drawer"
-          className="lg:hidden mx-auto mt-2 max-w-[1240px] glass glass--strong rounded-3xl p-4 space-y-1.5"
+          className="lg:hidden mx-auto mt-2 max-w-[1200px] glass glass--strong rounded-3xl p-4 space-y-1.5"
         >
           {SITE_CONTENT.navLinks.map((link) => (
             <button
               key={link.href}
               type="button"
               onClick={() => scrollToAnchor(link.href)}
-              className="flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left text-base font-semibold text-[#1F2328] active:bg-white/80"
+              className="flex w-full items-center rounded-2xl px-4 py-3 text-left text-base font-semibold text-[#1F2328] active:bg-white/80"
             >
               <span>{link.label}</span>
-              <ArrowRight size={16} className="text-[#0B5CAB]" aria-hidden="true" />
             </button>
           ))}
 
-          <div className="pt-2 border-t border-black/5 flex flex-col gap-2">
+          <div className="pt-2 border-t border-black/5">
             <button
               type="button"
               onClick={() => {
                 setMobileOpen(false);
                 onPrimaryCtaClick();
               }}
-              className="fla-btn-primary w-full justify-center text-sm"
+              className="fla-btn-primary w-full justify-center min-h-[44px] text-sm"
             >
-              <span>{SITE_CONTENT.brand.primaryCtaLabel}</span>
-              <ArrowRight size={16} aria-hidden="true" />
+              <span>{SITE_CONTENT.hero.primaryCta}</span>
             </button>
           </div>
         </div>

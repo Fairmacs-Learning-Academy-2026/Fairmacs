@@ -70,7 +70,7 @@ assert(css.includes('(hover: hover) and (pointer: fine)'), 'Missing mobile-nativ
 assert(css.includes('font-size: 16px'), 'Missing 16px mobile input zoom prevention');
 console.log('[PASS] 3. Daylight tokens, .glass recipe, and mobile-native CSS safeguards verified.');
 
-// 4. All 12 Conversion Architecture sections & EducationalOrganization JSON-LD
+// 4. Modular Daylight Landing Sections & EducationalOrganization JSON-LD
 const publicHome = fs.readFileSync(path.join(__dirname, 'src', 'components', 'PublicHome.jsx'), 'utf8');
 const requiredComponents = [
   'EducationalOrgJsonLd',
@@ -78,30 +78,23 @@ const requiredComponents = [
   'CursorLight',
   'LandingNav',
   'LandingHero',
-  'DivisionsMarquee',
-  'ProgramsBentoGrid',
-  'LearningTimeline',
-  'OutcomesSection',
-  'MethodMentorsSection',
-  'TestimonialsCarousel',
-  'LearningFormatsSection',
-  'FaqAccordion',
-  'FinalEnquiryBand',
+  'AboutAndVisionSection',
+  'ServicesGridSection',
+  'ExpertiseHowPrinciplesSection',
+  'LeadershipAndClosingSection',
   'LightGlassFooter',
 ];
 for (const comp of requiredComponents) {
   assert(publicHome.includes(comp), `Missing ${comp} in PublicHome.jsx`);
 }
-console.log('[PASS] 4. All 12 conversion sections + EducationalOrganization JSON-LD verified.');
+console.log('[PASS] 4. All modular daylight landing sections + EducationalOrganization JSON-LD verified.');
 
 // 5. Kinetic motion choreography & reduced-motion support
 const hooks = fs.readFileSync(path.join(landingDir, 'motionHooks.js'), 'utf8');
 const primitives = fs.readFileSync(path.join(landingDir, 'motionPrimitives.jsx'), 'utf8');
 assert(hooks.includes('prefers-reduced-motion: reduce'), 'Must honor prefers-reduced-motion');
 assert(primitives.includes('MagneticButton') && primitives.includes('TiltGlassCard') && primitives.includes('AnimatedCounter'));
-const playground = fs.readFileSync(path.join(landingDir, 'HeroLivePlayground.jsx'), 'utf8');
-assert(playground.includes('useReducer') && playground.includes('confetti'), 'Playground must use useReducer + streak confetti');
-console.log('[PASS] 5. Kinetic motion primitives, reduced-motion fallbacks, and useReducer Live Playground verified.');
+console.log('[PASS] 5. Kinetic motion primitives and reduced-motion fallbacks verified.');
 
 // 6. HR Employee Accounts Reel-Inspired Daylight Glass Directory verification
 const empJsx = fs.readFileSync(path.join(__dirname, 'src', 'components', 'EmployeeManagement.jsx'), 'utf8');
