@@ -31,7 +31,7 @@ export const SITE_CONTENT = {
   hero: {
     heading: 'Learn the way Fairmacs moves cargo with care.',
     paragraph:
-      'Fairmacs Learning Academy brings the knowledge behind our one-stop logistics solutions to every team member, so each shipment, document and customer conversation reflects the same high standard.',
+      'Fairmacs Learning Academy brings the knowledge behind our one-stop logistics solutions to every team member so each shipment, document and customer conversation reflects the same high standard.',
     primaryCta: 'Browse Courses',
     secondaryCta: 'Sign In',
     signedInCta: 'Continue Learning',

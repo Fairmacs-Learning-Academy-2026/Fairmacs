@@ -434,144 +434,76 @@ export default function ManagerDashboard({ onOpenVerifiedCertificate }) {
         color: '#0F172A',
       }}
     >
-      {/* =========================================================================
-          1. HEADER & ACTIONS
-          Contextual managerial oversight header
-         ========================================================================= */}
-      <header
+      {/* Top Actions Bar */}
+      <div
         style={{
-          background: 'linear-gradient(135deg, rgba(16, 42, 67, 0.96) 0%, rgba(11, 31, 56, 0.94) 55%, rgba(2, 132, 199, 0.90) 100%)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
-          border: '1px solid rgba(255, 255, 255, 0.16)',
-          boxShadow: '0 16px 36px rgba(11, 31, 56, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2)',
-          padding: '1.75rem 2rem',
-          borderRadius: 20,
-          color: '#FFFFFF',
           display: 'flex',
-          justifyContent: 'space-between',
+          justifyContent: 'flex-end',
           alignItems: 'center',
-          gap: '1.25rem',
+          gap: '0.65rem',
           flexWrap: 'wrap',
-          position: 'relative',
-          overflow: 'hidden',
         }}
       >
-        <div style={{ minWidth: 0, position: 'relative', zIndex: 1 }}>
-          <div
-            style={{
-              fontSize: '0.74rem',
-              color: '#7DD3FC',
-              fontWeight: 800,
-              textTransform: 'uppercase',
-              letterSpacing: '0.08em',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              background: 'rgba(2, 132, 199, 0.25)',
-              border: '1px solid rgba(125, 211, 252, 0.35)',
-              padding: '0.24rem 0.75rem',
-              borderRadius: '20px',
-              marginBottom: '0.55rem',
-            }}
-          >
-            <Users size={13} />
-            Fairmacs Learning Academy • Team Supervision
-          </div>
-          <h1
-            style={{
-              fontSize: 'clamp(1.4rem, 2.2vw, 1.85rem)',
-              fontWeight: 800,
-              margin: '0 0 0.3rem',
-              letterSpacing: '-0.025em',
-              lineHeight: 1.25,
-            }}
-          >
-            Welcome, {managerName}
-          </h1>
-          <p
-            style={{
-              color: '#CBD5E1',
-              fontSize: '0.88rem',
-              margin: 0,
-              lineHeight: 1.5,
-              maxWidth: '680px',
-            }}
-          >
-            Supervise team learning progress in {managerDept}, monitor mandatory compliance benchmarks, and track employee course milestones.
-          </p>
-        </div>
+        <button
+          type="button"
+          onClick={() => navigate('/manager/policies')}
+          className="btn-secondary"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.45rem',
+            minHeight: '44px',
+            padding: '0.55rem 0.95rem',
+            fontSize: '0.84rem',
+            fontWeight: 650,
+          }}
+          title="Review and manage team policy assignments"
+        >
+          <ShieldCheck size={15} />
+          <span>Team Policies</span>
+        </button>
 
-        <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap', position: 'relative', zIndex: 1 }}>
-          <button
-            type="button"
-            onClick={() => navigate('/manager/policies')}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              background: 'rgba(255, 255, 255, 0.12)',
-              border: '1px solid rgba(255, 255, 255, 0.25)',
-              color: '#FFFFFF',
-              borderRadius: '10px',
-              padding: '0.6rem 0.95rem',
-              fontSize: '0.82rem',
-              fontWeight: 650,
-              cursor: 'pointer',
-              transition: 'background 0.18s ease',
-            }}
-            title="Review and manage team policy assignments"
-          >
-            <ShieldCheck size={15} />
-            <span>Team Policies</span>
-          </button>
+        <button
+          type="button"
+          onClick={exportCsv}
+          disabled={!team.length}
+          className="btn-primary"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.45rem',
+            minHeight: '44px',
+            padding: '0.55rem 1rem',
+            fontSize: '0.84rem',
+            fontWeight: 700,
+            cursor: team.length ? 'pointer' : 'not-allowed',
+            opacity: team.length ? 1 : 0.6,
+          }}
+        >
+          <FileSpreadsheet size={15} />
+          <span>Export CSV</span>
+        </button>
 
-          <button
-            type="button"
-            onClick={exportCsv}
-            disabled={!team.length}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              background: '#FFFFFF',
-              border: '1px solid rgba(255, 255, 255, 0.9)',
-              color: '#0F172A',
-              borderRadius: '10px',
-              padding: '0.6rem 1rem',
-              fontSize: '0.82rem',
-              fontWeight: 750,
-              cursor: team.length ? 'pointer' : 'not-allowed',
-              opacity: team.length ? 1 : 0.6,
-              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
-            }}
-          >
-            <FileSpreadsheet size={15} />
-            <span>Export CSV</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => loadReport(true)}
-            disabled={loading}
-            title="Refresh team report"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              background: 'rgba(255, 255, 255, 0.12)',
-              border: '1px solid rgba(255, 255, 255, 0.25)',
-              color: '#FFFFFF',
-              borderRadius: '10px',
-              padding: '0.6rem 0.75rem',
-              fontSize: '0.82rem',
-              cursor: 'pointer',
-            }}
-          >
-            <RefreshCw size={14} className={loading ? 'spin' : ''} />
-          </button>
-        </div>
-      </header>
+        <button
+          type="button"
+          onClick={() => loadReport(true)}
+          disabled={loading}
+          title="Refresh team report"
+          aria-label="Refresh team report"
+          className="btn-secondary"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            minHeight: '44px',
+            minWidth: '44px',
+            padding: '0.55rem 0.75rem',
+            fontSize: '0.84rem',
+          }}
+        >
+          <RefreshCw size={14} className={loading ? 'spin' : ''} />
+        </button>
+      </div>
 
       {/* ERROR BANNER IF REPORT LOAD FAILED */}
       {loadError && (
