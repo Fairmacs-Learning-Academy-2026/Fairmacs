@@ -18,6 +18,7 @@ import { enrollmentService } from './services/enrollmentService';
 import { courseService } from './services/courseService';
 
 import PublicHome from './components/PublicHome';
+import ServiceDetailPage from './components/ServiceDetailPage';
 import Header from './components/Header';
 import Sidebar from './components/Sidebar';
 import FairmacsFooter from './components/footer/FairmacsFooter';
@@ -1098,6 +1099,13 @@ export default function App() {
             path="/"
             element={
               <PublicHome />
+            }
+          />
+
+          <Route
+            path="/services/:serviceSlug"
+            element={
+              <ServiceDetailPage />
             }
           />
 

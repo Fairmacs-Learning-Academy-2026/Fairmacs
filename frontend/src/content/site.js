@@ -65,58 +65,286 @@ export const SITE_CONTENT = {
     heading: 'Learn every service we offer',
     intro:
       'Build practical knowledge across the full range of Fairmacs services, from the first booking to final delivery.',
-    ctaLabel: 'Browse in Catalog',
+    ctaLabel: 'View Service Details',
     items: [
       {
         id: 'air-freight',
         title: 'Air Freight',
         description:
           'Understand air cargo movements, bookings and documentation, and how our global network supports fast, reliable shipments.',
-        to: '/courses',
+        image: '/images/services/air-freight.jpg',
+        imageAlt: 'Cargo aircraft being loaded with wrapped air freight pallets at sunset',
+        to: '/services/air-freight',
       },
       {
         id: 'sea-freight',
         title: 'Sea Freight',
         description:
           'Learn ocean freight processes, consolidation and shipping documents that keep containers and cargo moving on schedule.',
-        to: '/courses',
+        image: '/images/services/sea-freight.jpg',
+        imageAlt: 'Aerial view of a container vessel sailing across open blue ocean water',
+        to: '/services/sea-freight',
       },
       {
         id: 'project-cargo',
         title: 'Project Cargo',
         description:
           'Learn how large, heavy and complex shipments are planned and moved with careful coordination.',
-        to: '/courses',
+        image: '/images/services/project-cargo.jpg',
+        imageAlt: 'Port gantry crane loading heavy steel coils onto a multi-axle flatbed trailer beside a vessel',
+        to: '/services/project-cargo',
       },
       {
         id: 'customs-clearance',
         title: 'Customs Clearance',
         description:
           'Follow import and export procedures, documentation and legal compliance requirements from start to finish.',
-        to: '/courses',
+        image: '/images/services/customs-clearance.jpg',
+        imageAlt: 'Port logistics inspectors in safety vests reviewing stacked shipping containers',
+        to: '/services/customs-clearance',
       },
       {
         id: 'domestic-transportation',
         title: 'Domestic Transportation',
         description:
           'Learn road freight and trans-border distribution, and how we meet transit time needs cost-effectively.',
-        to: '/courses',
+        image: '/images/services/domestic-transportation.jpg',
+        imageAlt: 'Commercial freight truck transporting cargo along a clear highway',
+        to: '/services/domestic-transportation',
       },
       {
         id: 'warehousing-distribution',
         title: 'Warehousing and Distribution',
         description:
           'Understand storage, handling and distribution, with an emphasis on compliance, safety, security and professionalism.',
-        to: '/courses',
+        image: '/images/services/warehousing-distribution.jpg',
+        imageAlt: 'Modern logistics warehouse interior with organized high-bay pallet racking',
+        to: '/services/warehousing-and-distribution',
       },
       {
         id: 'india-ftwz',
         title: 'India Free Trade Warehousing Zone',
         description:
           'Learn how free trade warehousing supports flexible storage and distribution for international trade.',
-        to: '/courses',
+        image: '/images/services/warehousing-distribution.jpg',
+        imageAlt: 'Free trade warehousing and international cargo distribution facility',
+        to: '/services/india-free-trade-warehousing-zone',
       },
     ],
+  },
+
+  serviceDetails: {
+    'sea-freight': {
+      slug: 'sea-freight',
+      title: 'Sea Freight',
+      subtitle: 'Discover our capabilities and network',
+      image: '/images/services/sea-freight.jpg',
+      imageAlt: 'Aerial view of a container vessel sailing across open blue ocean water',
+      introParagraphs: [
+        'Fairmacs is connected globally through a very proactive network of overseas partners that are the leading names in the industry in their respective countries. This allows ourselves to provide a truly global and integrated logistics and supply chain that will bring businesses closer together.',
+        'Fairmacs has put into place systems that are second to none and today each and every customer of Fairmacs can electronically monitor cargo movement, both in inbound and outbound, allowing for a great degree of flexibility in their own individual business. Before your vessel arrives, over 120 people work in tandem to clear customs, excise, port, and other formalities. When it docks, our Customs clearance division swiftly moves and transports your cargo to its destination.',
+      ],
+      sections: [
+        {
+          heading: 'Exports',
+          bullets: [
+            'Weekly FCL & LCL to destinations all over the world',
+            'Weekly Direct Consolidation services to Colombo, Singapore, Dubai, Dammam, Felixstowe, Hamburg, Rotterdam, New York, Houston & Los Angeles.',
+            'Multimodal Bill of lading',
+            'Door-to-door pick-up and delivery',
+            'Specialist in providing DDU & DDP services to Europe, USA & Canada',
+            'Worldwide network of agents aiding Cross country shipment',
+            'L/C documentation support and consultancy',
+            'Cargo Insurance services at competitive costs',
+            'Online Cargo tracking system',
+            'Service Contracts with carriers on the USA & Canada Trade lanes',
+          ],
+        },
+        {
+          heading: 'Imports',
+          bullets: [
+            'Managing multi-modal movements through one contact',
+            'Fixed Weekly Departures',
+            'Direct Routings',
+            'Choice of Carriers',
+            'Choice of Transit Times',
+            'Competitive Transit Times',
+            'Competitive Freight Rate, Ex-Works & Destination Charges',
+            'Prompt Connections at Transshipment Ports',
+            'Pre-Booked space on Carriers',
+            'Thorough Bill Of Lading',
+            'FCL Service from worldwide ports',
+            'Delivery order under one roof',
+          ],
+        },
+      ],
+    },
+    'air-freight': {
+      slug: 'air-freight',
+      title: 'Air Freight',
+      subtitle: 'Global air cargo capabilities',
+      image: '/images/services/air-freight.jpg',
+      imageAlt: 'Cargo aircraft being loaded with wrapped air freight pallets at sunset',
+      introParagraphs: [
+        'Fairmacs Logistics provides air cargo services across the world; North America, Latin and South America, the Far and Middle East, Indian Sub-Continent, Europe, Australia and New Zealand, and South Africa to name a few places of service.',
+      ],
+      sections: [
+        {
+          heading: 'Consolidation',
+          paragraphs: [
+            'Fairmacs logistics Air Consolidation Service provides competitive rates, efficient transit times, multiple Airline options and flight schedules as well as shipment tracking from the booking stage to the delivery at the destination specified. Above all, we take up the responsibility of your shipments and its safe delivery as per your requirements.',
+          ],
+        },
+        {
+          heading: 'Key Carrier Partnerships',
+          paragraphs: [
+            'Our company partners with key carriers who offer the most consistent transit and largest lift. Because we contract with these carriers, we gain leverage in both space allocation and pricing. To offer the most direct, economical route for your cargo, we have contracted with multiple carriers. This allows us a lot of flexibility with respect to route and price.',
+            'For measured cycle times in every shipment, we partner with the carriers to ensure that our high standards of on-time delivery are met. We include our customers in this process by providing tracking information.',
+          ],
+        },
+        {
+          heading: 'Direct IATA forwarder',
+          paragraphs: [
+            'Fairmacs is an IATA certified agent. We hold Air waybills of all IATA airlines and enjoy direct benefits of contractual rates with many major airlines.',
+          ],
+        },
+        {
+          heading: 'Sea + Air',
+          paragraphs: [
+            'In order to bridge the gap between time and cost, Fairmacs offers customers Air-Sea shipments. We have the specialization and experience to offer this service to our customers. Shipments moving on Fairmacs Sea+Air service use premium ocean and air carriers and move completely within our global network of offices. Fairmacs is capable of handling these shipments from start to finish thanks to its experience and expertise in the field.',
+          ],
+        },
+        {
+          heading: 'Charters',
+          paragraphs: [
+            'Our charter expertise allows customers to choose from viable alternatives to scheduled airlines movements. Fairmacs Air Charter program provides customized solutions when commercial airline capacity alone cannot adequately service your special requirements.',
+          ],
+        },
+        {
+          heading: 'Export Documents',
+          paragraphs: [
+            'As a company which offers full service capabilities with flexibility, Fairmacs can handle all components of your shipments - documentation, conformance to Customs regulations and the air transportation required for exporting your shipments from your door to your customer door, anywhere in the world.',
+          ],
+        },
+        {
+          heading: 'Freight Visibility',
+          paragraphs: [
+            'Our tracking and tracing system is second to none. Views into your shipment can be done in near real time by using our tracking link. Critical information about your shipment can be displayed or downloaded, giving you the tools and the information to make time sensitive decisions.',
+          ],
+        },
+        {
+          heading: 'Our services include and are not limited to the following',
+          bullets: [
+            'Airport to airport',
+            'Airport to door',
+            'Consolidation',
+            'Dangerous Goods Handling',
+            'Handling of sensitive/dangerous goods',
+            'Door to airport services',
+            'Door to door services',
+            'Free Domicile',
+            'Fixed Departures',
+            'Pre-Booked Space',
+            'Guaranteed space to all destinations',
+            'Regular Import Consolidation from U.S.A., Europe and Far East',
+            'Direct Routings',
+            'Fastest Transit Times',
+            'Competitive Rate Structure',
+            'Ex-Works through Our Own Depots',
+            'Self-Handling At Our Own Warehouse',
+            'Cost-effective rates for both Export and Import',
+            'Airline insurance',
+            'Arranging inland transportation and local drayage to gateway airports',
+            'Export packaging and labeling',
+            'Technical support to negotiate Letters of Credit',
+          ],
+        },
+      ],
+    },
+    'project-cargo': {
+      slug: 'project-cargo',
+      title: 'Project Cargo',
+      subtitle: 'Over-sized and break-bulk cargo solutions',
+      image: '/images/services/project-cargo.jpg',
+      imageAlt: 'Port gantry crane loading heavy steel coils onto a multi-axle flatbed trailer beside a vessel',
+      introParagraphs: [
+        'Fairmacs provides solutions to move over-sized cargo and break-bulk shipments. Growing FCL volumes enable us to offer innovative transportation solutions. Having explored this domain for the past 10 years, we understand cargo like nobody else can. We have successfully moved the special equipment listed below.',
+      ],
+      sections: [
+        {
+          heading: 'Project & OOG Movements',
+          bullets: [
+            'Pipes',
+            'Pleasure Boats, Yachts, Government Patrol boats',
+            'Oil Well Equipment',
+            'Mining Machinery',
+            'Cross ocean fiber optic cable Drums',
+            'Gensets (Bare & Crated) & Electrical Machinery',
+            'Heavy Steel Drums 80 MT and 90 MT',
+            'Flow Metering System',
+          ],
+        },
+      ],
+    },
+    'customs-clearance': {
+      slug: 'customs-clearance',
+      title: 'Custom Clearance',
+      subtitle: 'Compliant customs, excise and port clearance',
+      image: '/images/services/customs-clearance.jpg',
+      imageAlt: 'Port logistics inspectors in safety vests reviewing stacked shipping containers',
+      introParagraphs: [
+        'Experience & in-depth knowledge of the process involved is the key to ensure quick Customs Clearance of shipments. Over 120 well-experienced people work in tandem to meet the requirements of customs, excise, port, and other formalities these procedures demand. Fairmacs, with over 25 years of operation in this field, is well versed with the laws and regulations of the Indian Customs and Port authorities including the latest version of the EDI online filings systems with Customs to ensure that your shipments are cleared at the earliest and in the most cost effective way.',
+        'We specialize in clearing Over Dimensional Cargo, Project Goods, Machinery, Spares, Ship stores, Duty free goods & Raw Materials under various schemes like EOU, EPCG, SFIS, FMS, Advance authorization & SEZ / STP Clearances.',
+      ],
+      sections: [],
+    },
+    'domestic-transportation': {
+      slug: 'domestic-transportation',
+      title: 'Domestic Transportation',
+      subtitle: 'Road, rail and multimodal inland movement',
+      image: '/images/services/domestic-transportation.jpg',
+      imageAlt: 'Commercial freight truck transporting cargo along a clear highway',
+      introParagraphs: [
+        'We provide domestic transportation facilities to suit our customer requirements with our own/chartered fleet. We are equipped to handle any category of cargo depending on the rules and regulations followed at the place of service.',
+        'Domestic transportation includes movement by road, rail and even barges or a combination of any of these to meet our customer delivery needs.',
+        'We regularly move commodities such as cement, steel, heavy machinery, chemicals, consumer durables and consumables safely within a time bound delivery schedule.',
+      ],
+      sections: [],
+    },
+    'warehousing-and-distribution': {
+      slug: 'warehousing-and-distribution',
+      title: 'Warehousing and Distribution',
+      subtitle: 'Bonded, non-bonded and temperature-controlled storage',
+      image: '/images/services/warehousing-distribution.jpg',
+      imageAlt: 'Modern logistics warehouse interior with organized high-bay pallet racking',
+      introParagraphs: [
+        'Warehousing and distribution requirements are a part of the cluster of services provided by us. We have Closed & Open storage areas around most Indian ports. Maintaining a clean and safe environment for the stored goods is of utmost priority to us. We hence employ state-of-the-art equipment and 24 hours security. Fairmacs provides customs bonding facilities and facilitates Inventory visibility through its 3PL software.',
+      ],
+      sections: [
+        {
+          heading: 'Key Capabilities',
+          bullets: [
+            'Maintains leased, open & covered Warehouses and Temperature controlled Warehouses at all major Sea ports & Airports, ICDs & SEZ.',
+            'Clean & safe environment for stored goods.',
+            'Specializes in Bonded & Non Bonded warehouse solutions.',
+            'Our strong global freight-forwarding network is an added advantage while delivering customized supply-chain solutions.',
+            '24x7 security systems in place at all of our facilities.',
+            'Our aim is to help you rationalize your inventory levels thereby controlling your inventory carrying cost. We offer our customers complete warehousing & distribution services based on their Just In Time requirements.',
+          ],
+        },
+      ],
+    },
+    'india-free-trade-warehousing-zone': {
+      slug: 'india-free-trade-warehousing-zone',
+      title: 'India Free Trade Warehousing Zone',
+      subtitle: 'Flexible free trade storage and distribution',
+      image: '/images/services/warehousing-distribution.jpg',
+      imageAlt: 'Free trade warehousing and international cargo distribution facility',
+      introParagraphs: [
+        'Learn how free trade warehousing supports flexible storage and distribution for international trade.',
+      ],
+      sections: [],
+    },
   },
 
   expertise: {

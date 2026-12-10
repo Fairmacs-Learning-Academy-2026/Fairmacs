@@ -35,6 +35,8 @@ export default function LandingNav({ onPrimaryCtaClick }) {
     const target = document.getElementById(id);
     if (target) {
       target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    } else if (typeof window !== 'undefined') {
+      window.location.assign(`/#${id}`);
     }
   };
 
