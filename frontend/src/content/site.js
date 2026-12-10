@@ -14,12 +14,9 @@ export const SITE_CONTENT = {
   },
 
   contact: {
-    fullAddress: 'New No 31, Moore Street, Chennai 600 001, India',
-    email: 'info@fairmacs.com',
-    phones: [
-      { label: '+91-44-25210722', href: 'tel:+914425210722' },
-      { label: '+91-44-49266699', href: 'tel:+914449266699' },
-    ],
+    fullAddress:
+      'No.4/244, 1st street Noombal road, Sri Devi nagar, Kattupakkam, Poonamallee, Goparasanallur, Tamil Nadu - 600077',
+    email: 'fla@fairmacs.com',
     websiteLabel: 'Fairmacs.com',
     websiteUrl: 'https://fairmacs.com',
   },
