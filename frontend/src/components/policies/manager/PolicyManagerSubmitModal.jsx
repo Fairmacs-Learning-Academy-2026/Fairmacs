@@ -206,7 +206,6 @@ export default function PolicyManagerSubmitModal({
           <div>
             <label className="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center justify-between">
               <span>Target Department <span className="text-rose-500">*</span></span>
-              <span className="text-[11px] text-slate-400 font-normal">Restricted to your managed hierarchy</span>
             </label>
             <div className="relative">
               <Building2 className="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" />

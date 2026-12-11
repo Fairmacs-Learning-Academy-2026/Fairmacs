@@ -55,49 +55,6 @@ export default function PolicyManagerOverviewTab({
 
   return (
     <div className="space-y-6">
-      {/* Department Scope Header Banner */}
-      <div className="p-5 bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white rounded-2xl shadow-md border border-blue-800/50 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <div className="p-3 bg-blue-500/20 border border-blue-400/30 rounded-xl text-blue-300">
-            <Building2 className="w-7 h-7" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-blue-300">
-                Department Management Scope
-              </span>
-              <span className="px-2 py-0.5 text-[10px] font-bold uppercase rounded bg-blue-500/30 text-blue-200 border border-blue-400/20">
-                Manager View
-              </span>
-            </div>
-            <h2 className="text-xl font-bold text-white tracking-tight">
-              {stats.departmentName || 'Your Department Hierarchy'}
-            </h2>
-            <p className="text-xs text-blue-200/80 mt-0.5">
-              Compliance monitoring, department SOP submissions, and employee acknowledgement tracking.
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2 self-stretch md:self-auto justify-end">
-          <button
-            onClick={onRefresh}
-            disabled={loading}
-            className="p-2.5 text-blue-200 hover:text-white hover:bg-white/10 rounded-xl border border-white/10 transition-colors"
-            title="Refresh metrics"
-          >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
-          </button>
-          <button
-            onClick={onOpenSubmitModal}
-            className="px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-xl shadow-md flex items-center gap-2 transition-all hover:shadow-lg active:scale-95"
-          >
-            <PlusCircle className="w-4 h-4" />
-            <span>Submit Policy / SOP</span>
-          </button>
-        </div>
-      </div>
-
       {/* Attention / Overdue Alert Banner */}
       {totalOverdue > 0 && (
         <div className="p-4 bg-gradient-to-r from-rose-500/10 via-rose-500/5 to-transparent border border-rose-300 rounded-xl flex items-center justify-between">
@@ -288,7 +245,6 @@ export default function PolicyManagerOverviewTab({
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
           <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
             <div className="flex items-center gap-2">
-              <Inbox className="w-4 h-4 text-amber-600" />
               <h3 className="text-sm font-bold text-slate-800">
                 Department Submissions Awaiting HR Review
               </h3>
@@ -354,7 +310,6 @@ export default function PolicyManagerOverviewTab({
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
           <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
             <div className="flex items-center gap-2">
-              <FileCheck2 className="w-4 h-4 text-blue-600" />
               <h3 className="text-sm font-bold text-slate-800">
                 Recently Published Applicable Documents
               </h3>

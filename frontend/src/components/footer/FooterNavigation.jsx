@@ -56,13 +56,6 @@ const ROLE_DASHBOARD_LINKS = {
   ],
 };
 
-const ROLE_LABELS = {
-  EMPLOYEE: 'Employee Workspace',
-  MANAGER: 'Manager Workspace',
-  TRAINER: 'Trainer Workspace',
-  HR_ADMIN: 'HR Admin Workspace',
-};
-
 export default function FooterNavigation({
   variant = 'public',
   role = 'EMPLOYEE',

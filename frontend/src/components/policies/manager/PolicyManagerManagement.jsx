@@ -181,38 +181,13 @@ export default function PolicyManagerManagement() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <span className="p-1.5 bg-blue-50 text-blue-700 rounded-lg">
-                  <ShieldCheck className="w-5 h-5" />
-                </span>
                 <h1 className="text-xl font-bold text-slate-900 tracking-tight">
                   Policies &amp; Agreements
-                </h1>
-                <span className="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-blue-100 text-blue-800 border border-blue-200">
-                  Manager Portal
-                </span>
+                </h1> 
               </div>
               <p className="text-xs text-slate-500 mt-0.5">
                 Monitor team compliance, submit department SOPs for HR approval, and track employee acknowledgements.
               </p>
-            </div>
-
-            <div className="flex items-center gap-2.5">
-              <button
-                onClick={loadMasterData}
-                disabled={loading}
-                className="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl border border-slate-200 transition-colors"
-                title="Refresh master data"
-              >
-                <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
-              </button>
-
-              <button
-                onClick={() => setIsSubmitModalOpen(true)}
-                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl shadow-sm flex items-center gap-1.5 transition-all hover:shadow active:scale-95"
-              >
-                <PlusCircle className="w-4 h-4" />
-                <span>Submit Policy / SOP</span>
-              </button>
             </div>
           </div>
 

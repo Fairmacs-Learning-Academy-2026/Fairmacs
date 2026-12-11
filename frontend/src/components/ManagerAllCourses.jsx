@@ -71,7 +71,7 @@ export default function ManagerAllCourses() {
   const selectStyle = { border: '1px solid #cbd5e1', borderRadius: 9, padding: '10px 12px', background: '#fff', color: '#334155', fontSize: 13 };
   return <div style={{ maxWidth: 1400, margin: '0 auto', padding: '8px 4px 32px' }}>
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16, flexWrap: 'wrap', marginBottom: 22 }}>
-      <div><div style={{ color: '#0284c7', fontSize: 12, fontWeight: 800, letterSpacing: '0.12em', marginBottom: 8 }}>MANAGER WORKSPACE</div>
+      <div>
         <h1 style={{ margin: 0, color: '#0f172a', fontSize: 28, letterSpacing: '-0.03em' }}>All Courses</h1>
         <p style={{ color: '#64748b', margin: '8px 0 0', fontSize: 14 }}>Published courses assigned to {department || 'your department'} and its subdepartments.</p></div>
       <button type="button" onClick={() => loadCourses(true)} disabled={loading || refreshing} style={{ border: '1px solid #cbd5e1', background: '#fff', borderRadius: 10, padding: '10px 14px', display: 'inline-flex', alignItems: 'center', gap: 8, color: '#334155', fontWeight: 700, cursor: 'pointer' }}><RefreshCw size={16} />{refreshing ? 'Refreshing…' : 'Refresh'}</button>
