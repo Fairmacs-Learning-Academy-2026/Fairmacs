@@ -14,6 +14,7 @@ import ExpertiseHowPrinciplesSection from './landing/ExpertiseHowPrinciplesSecti
 import LeadershipAndClosingSection from './landing/LeadershipAndClosingSection';
 import LightGlassFooter from './landing/LightGlassFooter';
 import EducationalOrgJsonLd from './landing/EducationalOrgJsonLd';
+import LandingChatbot from './landing/LandingChatbot';
 
 export default function PublicHome() {
   const navigate = useNavigate();
@@ -86,6 +87,9 @@ export default function PublicHome() {
 
       {/* Section 10: Footer */}
       <LightGlassFooter onNavigate={handleNavigate} />
+
+      {/* Floating Glassmorphic AI Assistant */}
+      <LandingChatbot onNavigate={handleNavigate} />
     </div>
   );
 }

@@ -6,6 +6,7 @@ import AmbientBackground from './landing/AmbientBackground';
 import CursorLight from './landing/CursorLight';
 import LandingNav from './landing/LandingNav';
 import LightGlassFooter from './landing/LightGlassFooter';
+import LandingChatbot from './landing/LandingChatbot';
 
 export default function ServiceDetailPage() {
   const { serviceSlug } = useParams();
@@ -158,6 +159,8 @@ export default function ServiceDetailPage() {
       </main>
 
       <LightGlassFooter onNavigate={handleNavigate} />
+
+      <LandingChatbot onNavigate={handleNavigate} />
     </div>
   );
 }

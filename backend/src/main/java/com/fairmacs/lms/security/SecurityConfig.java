@@ -78,6 +78,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
                         .requestMatchers("/api/auth/**").authenticated()
 
+                        // Public landing page AI assistant
+                        .requestMatchers(HttpMethod.POST, "/api/public/chat").permitAll()
+
                         // Zoho OAuth callback: Zoho redirects here without the Fairmacs LMS JWT
                         .requestMatchers("/api/integrations/zoho/callback").permitAll()
 
