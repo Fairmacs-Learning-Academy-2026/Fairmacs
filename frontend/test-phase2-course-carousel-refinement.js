@@ -68,7 +68,7 @@ assert(carouselSrc.includes('aria-label={`Open course ${course.title || course.i
 console.log('[PASS] 5. Open Course CTA is independently keyboard-accessible with active-slide tabIndex.');
 
 // 6. Enter/Space Key Handling: Controls Never Trigger Unintended Course Navigation
-assert(carouselSrc.includes("if (e.key === 'Enter' || e.key === ' ') {\n                  e.stopPropagation();"), 'Carousel controls (Prev, Next, Dots) stop propagation on Enter and Space to guarantee no course navigation');
+assert(/if\s*\(\s*e\.key\s*===\s*['"]Enter['"]\s*\|\|\s*e\.key\s*===\s*['"] ['"]\s*\)\s*\{\s*e\.stopPropagation\(\);/.test(carouselSrc), 'Carousel controls (Prev, Next, Dots) stop propagation on Enter and Space to guarantee no course navigation');
 assert(carouselSrc.includes('carousel-nav-prev') && carouselSrc.includes('e.stopPropagation()'), 'Previous button stops event propagation on click');
 assert(carouselSrc.includes('carousel-nav-next') && carouselSrc.includes('e.stopPropagation()'), 'Next button stops event propagation on click');
 assert(carouselSrc.includes('carousel-pagination-dot') && carouselSrc.includes('e.stopPropagation()'), 'Pagination dots stop event propagation on click');

@@ -74,12 +74,12 @@ export default function LegalDocumentPage({ type = 'privacy' }) {
             type="button"
             onClick={() => navigate('/')}
             className="flex items-center text-left rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5CAB]"
-            aria-label="Fairmacs — Across All Boundaries"
+            aria-label="Fairmacs"
           >
             <img
               src="/fairmacs-header-logo.png"
-              alt="FAIRMACS — ACROSS ALL BOUNDARIES"
-              className="h-9 sm:h-12 w-auto object-contain block"
+              alt="FAIRMACS"
+              className="h-8 sm:h-10 w-auto object-contain block"
             />
           </button>
 

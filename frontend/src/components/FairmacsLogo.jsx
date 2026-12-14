@@ -8,8 +8,8 @@ export default function FairmacsLogo({ height, className = '', style = {} }) {
     >
       <img
         src="/fairmacs-header-logo.png"
-        alt="FAIRMACS — ACROSS ALL BOUNDARIES"
-        className={height ? 'w-auto object-contain block' : 'h-9 sm:h-12 w-auto object-contain block'}
+        alt="FAIRMACS"
+        className={height ? 'w-auto object-contain block' : 'h-8 sm:h-10 w-auto object-contain block'}
         style={
           height
             ? {
