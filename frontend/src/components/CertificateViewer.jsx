@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { X, Printer, Award, Download, Loader2, RefreshCw } from 'lucide-react';
+import { X, Award, Download, Loader2, RefreshCw } from 'lucide-react';
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { API_BASE_URL as SHARED_API_BASE_URL, authFetch } from '../utils/apiConfig';
@@ -129,21 +129,6 @@ export default function CertificateViewer({ certificate, onClose }) {
     }
   };
 
-  const handlePrint = () => {
-    window.print();
-  };
-
-  const topButtonStyle = {
-    padding: '0.45rem 0.85rem',
-    fontSize: '0.82rem',
-    background: 'rgba(255,255,255,0.12)',
-    color: 'white',
-    border: '1px solid rgba(255,255,255,0.25)',
-    display: 'flex',
-    alignItems: 'center',
-    gap: '0.4rem',
-  };
-
   return (
     <div className="modal-overlay" style={{ zIndex: 1050 }}>
       <div
@@ -172,9 +157,8 @@ export default function CertificateViewer({ certificate, onClose }) {
             borderBottom: '1px solid rgba(226, 232, 240, 0.9)',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontWeight: 700, fontSize: '0.95rem' }}>
-            <Award style={{ width: 20, height: 20, color: '#0B5CAB' }} />
-            <span>Fairmacs - KMS • {certId}</span>
+          <div>
+            <span></span>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -202,11 +186,6 @@ export default function CertificateViewer({ certificate, onClose }) {
                   Download PDF
                 </>
               )}
-            </button>
-
-            <button className="btn-secondary" onClick={handlePrint} disabled={loading || !!error} style={topButtonStyle}>
-              <Printer style={{ width: 15, height: 15 }} />
-              Print
             </button>
 
             <button
