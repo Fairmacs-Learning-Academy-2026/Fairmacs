@@ -8,6 +8,7 @@ import {
   GraduationCap,
   UserPlus,
   Save,
+  Pencil,
   Loader2,
   CheckCircle2,
   AlertTriangle,
@@ -80,7 +81,7 @@ const formatWhen = (value) => {
   return Number.isNaN(date.getTime()) ? '' : date.toLocaleString('en-GB');
 };
 
-function SettingField({ setting, draft, onChange, onRemovePassword }) {
+function SettingField({ setting, draft, isEditing, onChange, onRemovePassword }) {
   const [showPassword, setShowPassword] = useState(false);
   const isPassword = setting.type === 'password';
   const inputId = `setting-${setting.key}`;
@@ -99,6 +100,7 @@ function SettingField({ setting, draft, onChange, onRemovePassword }) {
           id={inputId}
           type={isPassword && !showPassword ? 'password' : setting.type === 'number' ? 'number' : 'text'}
           value={draft ?? ''}
+          disabled={!isEditing}
           min={setting.type === 'number' ? setting.min : undefined}
           max={setting.type === 'number' ? setting.max : undefined}
           maxLength={setting.type === 'text' ? setting.max : undefined}
@@ -106,12 +108,22 @@ function SettingField({ setting, draft, onChange, onRemovePassword }) {
           placeholder={
             isPassword
               ? setting.configured
-                ? 'A password is set - type here to replace it'
-                : 'Not set - type a password'
+                ? isEditing
+                  ? 'A password is set - type here to replace it'
+                  : 'Password is set (click Edit to change)'
+                : isEditing
+                  ? 'Not set - type a password'
+                  : 'Not set (click Edit to set)'
               : ''
           }
           onChange={(event) => onChange(setting.key, event.target.value)}
-          style={{ ...inputStyle, paddingRight: isPassword ? '2.4rem' : '0.7rem' }}
+          style={{
+            ...inputStyle,
+            paddingRight: isPassword ? '2.4rem' : '0.7rem',
+            background: isEditing ? '#FFFFFF' : '#F8FAFC',
+            color: isEditing ? '#0F172A' : '#475569',
+            cursor: isEditing ? 'text' : 'default',
+          }}
         />
         {isPassword && (
           <button
@@ -154,7 +166,7 @@ function SettingField({ setting, draft, onChange, onRemovePassword }) {
             {setting.configured ? <CheckCircle2 size={13} /> : <AlertTriangle size={13} />}
             {setting.configured ? 'Configured' : 'Not configured - bulk upload is blocked until set'}
           </span>
-          {setting.configured && (
+          {setting.configured && isEditing && (
             <button
               type="button"
               onClick={onRemovePassword}
@@ -185,6 +197,7 @@ export default function HrSettingsPage() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [savingId, setSavingId] = useState('');
+  const [editingGroups, setEditingGroups] = useState({});
   const [notice, setNotice] = useState({ type: '', text: '' });
 
   const applyServerState = useCallback((payload) => {
@@ -246,6 +259,7 @@ export default function HrSettingsPage() {
     });
 
     if (Object.keys(values).length === 0) {
+      setEditingGroups((prev) => ({ ...prev, [group.id]: false }));
       setNotice({ type: 'info', text: 'Nothing to save - no values were changed.' });
       return;
     }
@@ -255,6 +269,7 @@ export default function HrSettingsPage() {
       setNotice({ type: '', text: '' });
       const payload = await hrAdminService.updateSettings(values);
       applyServerState(payload);
+      setEditingGroups((prev) => ({ ...prev, [group.id]: false }));
       setNotice({ type: 'success', text: `${group.label} settings saved.` });
     } catch (err) {
       setNotice({ type: 'error', text: err.message || 'Unable to save settings.' });
@@ -347,6 +362,24 @@ export default function HrSettingsPage() {
             {categories.map((group) => {
               const Icon = SECTION_ICONS[group.id] || Settings;
               const saving = savingId === group.id;
+              const isEditing = Boolean(editingGroups[group.id]);
+
+              const handleStartEdit = () => {
+                setNotice({ type: '', text: '' });
+                setEditingGroups((prev) => ({ ...prev, [group.id]: true }));
+              };
+
+              const handleCancelEdit = () => {
+                setDrafts((current) => {
+                  const next = { ...current };
+                  (group.settings || []).forEach((s) => {
+                    next[s.key] = serverValues[s.key] ?? '';
+                  });
+                  return next;
+                });
+                setEditingGroups((prev) => ({ ...prev, [group.id]: false }));
+              };
+
               return (
                 <div key={group.id} style={innerCardStyle}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
@@ -361,6 +394,7 @@ export default function HrSettingsPage() {
                       key={setting.key}
                       setting={setting}
                       draft={drafts[setting.key]}
+                      isEditing={isEditing}
                       onChange={handleChange}
                       onRemovePassword={() => {
                         if (window.confirm('Remove the shared initial password? Bulk upload will be blocked until a new one is set.')) {
@@ -370,15 +404,36 @@ export default function HrSettingsPage() {
                     />
                   ))}
 
-                  <button
-                    type="button"
-                    disabled={saving}
-                    onClick={() => saveGroup(group)}
-                    style={{ ...primaryBtnStyle, width: '100%', opacity: saving ? 0.7 : 1 }}
-                  >
-                    {saving ? <Loader2 size={14} style={{ animation: 'spin 1s linear infinite' }} /> : <Save size={14} />}
-                    {saving ? 'Saving...' : `Save ${group.label.toLowerCase()} settings`}
-                  </button>
+                  {!isEditing ? (
+                    <button
+                      type="button"
+                      onClick={handleStartEdit}
+                      style={{ ...actionBtnStyle, width: '100%' }}
+                    >
+                      <Pencil size={14} />
+                      {`Edit ${group.label.toLowerCase()} settings`}
+                    </button>
+                  ) : (
+                    <div style={{ display: 'flex', gap: '0.5rem' }}>
+                      <button
+                        type="button"
+                        disabled={saving}
+                        onClick={handleCancelEdit}
+                        style={{ ...actionBtnStyle, flex: '0 0 auto' }}
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        disabled={saving}
+                        onClick={() => saveGroup(group)}
+                        style={{ ...primaryBtnStyle, flex: 1, opacity: saving ? 0.7 : 1 }}
+                      >
+                        {saving ? <Loader2 size={14} style={{ animation: 'spin 1s linear infinite' }} /> : <Save size={14} />}
+                        {saving ? 'Saving...' : `Save ${group.label.toLowerCase()} settings`}
+                      </button>
+                    </div>
+                  )}
                 </div>
               );
             })}

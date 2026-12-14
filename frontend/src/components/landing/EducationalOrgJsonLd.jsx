@@ -21,10 +21,10 @@ export default function EducationalOrgJsonLd() {
     email: SITE_CONTENT.contact.email,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'No.4/244, 1st street Noombal road, Sri Devi nagar, Kattupakkam',
-      addressLocality: 'Poonamallee, Chennai',
+      streetAddress: '8, 34th Street, Ashok Nagar',
+      addressLocality: 'Chennai',
       addressRegion: 'Tamil Nadu',
-      postalCode: '600077',
+      postalCode: '600083',
       addressCountry: 'INDIA',
     },
   };

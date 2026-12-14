@@ -159,6 +159,8 @@ export function generateLocalFairmacsReply(query, isAuthenticated = false) {
     q.includes('mail') ||
     q.includes('website') ||
     q.includes('chennai') ||
+    q.includes('ashok nagar') ||
+    q.includes('600083') ||
     q.includes('tamil nadu')
   ) {
     return {

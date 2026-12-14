@@ -1761,10 +1761,6 @@ export default function QuizModal({
               </div>
             )}
 
-            <p style={{ fontSize: '0.78rem', color: '#94a3b8', marginBottom: '1.5rem', lineHeight: 1.4 }}>
-              Once submitted, your answers will be evaluated by the server. If you do not pass, a 5-minute cooldown period applies before retrying.
-            </p>
-
             <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center' }}>
               <button
                 className="btn-secondary"

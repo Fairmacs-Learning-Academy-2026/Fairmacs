@@ -15,7 +15,7 @@ export const SITE_CONTENT = {
 
   contact: {
     fullAddress:
-      'No.4/244, 1st street Noombal road, Sri Devi nagar, Kattupakkam, Poonamallee, Goparasanallur, Tamil Nadu - 600077',
+      '8, 34th Street, Ashok Nagar, Chennai – 600083.',
     email: 'fla@fairmacs.com',
     websiteLabel: 'Fairmacs.com',
     websiteUrl: 'https://fairmacs.com',

@@ -1041,17 +1041,6 @@ export default function EmployeeManagement() {
                 </option>
               ))}
             </select>
-
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={clearAllFilters}
-                className="emp-btn-glass !px-3 text-xs text-[#0B5CAB]"
-              >
-                <X size={13} />
-                <span>Reset</span>
-              </button>
-            )}
           </div>
         </div>
       </section>
