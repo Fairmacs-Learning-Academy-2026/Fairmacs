@@ -111,6 +111,46 @@ export default function Header({
 
   const [isScrolled, setIsScrolled] = useState(false);
   const headerRef = useRef(null);
+  const notifContainerRef = useRef(null);
+  const profileContainerRef = useRef(null);
+
+  useEffect(() => {
+    if (!showNotifDrawer && !showDropdown) return undefined;
+
+    const handleOutsideClick = (event) => {
+      if (
+        showNotifDrawer &&
+        notifContainerRef.current &&
+        !notifContainerRef.current.contains(event.target)
+      ) {
+        setShowNotifDrawer(false);
+      }
+      if (
+        showDropdown &&
+        profileContainerRef.current &&
+        !profileContainerRef.current.contains(event.target)
+      ) {
+        setShowDropdown(false);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setShowNotifDrawer(false);
+        setShowDropdown(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('touchstart', handleOutsideClick, { passive: true });
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('touchstart', handleOutsideClick);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [showNotifDrawer, showDropdown]);
 
   // ============================================================
   // SCROLL-RESPONSIVE FLOATING GLASS HEADER
@@ -460,7 +500,7 @@ export default function Header({
 
         {/* NOTIFICATIONS */}
 
-        <div style={{ position: 'relative' }}>
+        <div ref={notifContainerRef} style={{ position: 'relative' }}>
           <button
             onClick={() => {
               const nextState = !showNotifDrawer;
@@ -738,7 +778,7 @@ export default function Header({
         </div>
 
         {/* PROFILE DROPDOWN */}
-        <div style={{ position: 'relative' }}>
+        <div ref={profileContainerRef} style={{ position: 'relative' }}>
           <button
             type="button"
             className="header-profile-trigger"
