@@ -65,13 +65,17 @@ export default function LandingNav({ onPrimaryCtaClick }) {
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })}
-            className="flex items-center text-left rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5CAB]"
+            onContextMenu={(e) => e.preventDefault()}
+            onDragStart={(e) => e.preventDefault()}
+            className="flex items-center text-left rounded-full select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5CAB]"
+            style={{ WebkitTouchCallout: 'none' }}
             aria-label="Fairmacs"
           >
             <img
               src="/fairmacs-header-logo.png"
               alt="FAIRMACS"
-              className="h-8 sm:h-10 w-auto object-contain block"
+              draggable={false}
+              className="h-8 sm:h-10 w-auto object-contain block pointer-events-none select-none"
             />
           </button>
 

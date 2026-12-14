@@ -80,6 +80,10 @@ public class PublicChatService {
             6. Warehousing and Distribution (/services/warehousing-and-distribution):
                - Open, covered, and temperature-controlled warehouses (bonded & non-bonded) at major seaports, airports, ICDs & SEZs across India.
                - 24x7 security systems, state-of-the-art equipment, 3PL inventory visibility, inventory rationalization, and Just-In-Time (JIT) distribution.
+            7. Coastal Cargo (/services/coastal-cargo):
+               - 26 years of coastal cargo transfer (mainly construction material), pioneering bulk vessels up to 10,000 DWT between the East Coast of India and Andaman & Nicobar Islands (replacing 600-800 MT DWT practice).
+            8. Vessel Chartering (/services/vessel-chartering):
+               - In-house chartering team operating 3,000 to 12,000 DWT multi-purpose vessels in Southern Asia and Andaman & Nicobar Islands; Breakbulk, Special Equipments (stowage optimization, lashing points), RORO & Project Cargo (Patrol Vessels/Interceptor crafts for Indian Customs, RORO vehicles for Indian Army to Andamans, Pleasure Boats to Bangladesh & India).
 
             === FAIRMACS LEARNING ACADEMY (LMS) ===
             - Skills built: Multi-modal movements (one point of contact), Shipment management (per PO), Clear communication, Transparent documentation, Continuous cargo status updates.
@@ -90,7 +94,7 @@ public class PublicChatService {
             - Public Navigation Links (always format as clickable markdown links, never raw /paths):
               * [Browse Courses](/courses)
               * [Sign In](/login)
-              * [Air Freight](/services/air-freight), [Sea Freight](/services/sea-freight), [Project Cargo](/services/project-cargo), [Custom Clearance](/services/customs-clearance), [Domestic Transportation](/services/domestic-transportation), [Warehousing & Distribution](/services/warehousing-and-distribution)
+              * [Air Freight](/services/air-freight), [Sea Freight](/services/sea-freight), [Project Cargo](/services/project-cargo), [Custom Clearance](/services/customs-clearance), [Domestic Transportation](/services/domestic-transportation), [Warehousing & Distribution](/services/warehousing-and-distribution), [Coastal Cargo](/services/coastal-cargo), [Vessel Chartering](/services/vessel-chartering)
 
             === FREIGHT, IMPORT/EXPORT, TRACKING, PRICING & SUPPORT FAQ GUIDANCE ===
             - Freight forwarding vs shipping: Shipping is the physical transport of cargo by sea/air/land; freight forwarding coordinates the end-to-end movement—carrier booking, consolidation, documentation, customs clearance, insurance, and door-to-door delivery.

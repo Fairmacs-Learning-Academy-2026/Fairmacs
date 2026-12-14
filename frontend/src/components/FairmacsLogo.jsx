@@ -3,13 +3,25 @@ import React from 'react';
 export default function FairmacsLogo({ height, className = '', style = {} }) {
   return (
     <div
-      className={`inline-flex items-center ${className}`}
-      style={{ display: 'inline-flex', alignItems: 'center', ...style }}
+      className={`inline-flex items-center select-none ${className}`}
+      onContextMenu={(e) => e.preventDefault()}
+      onDragStart={(e) => e.preventDefault()}
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        userSelect: 'none',
+        WebkitUserSelect: 'none',
+        WebkitTouchCallout: 'none',
+        ...style,
+      }}
     >
       <img
         src="/fairmacs-header-logo.png"
         alt="FAIRMACS"
-        className={height ? 'w-auto object-contain block' : 'h-8 sm:h-10 w-auto object-contain block'}
+        draggable={false}
+        onContextMenu={(e) => e.preventDefault()}
+        onDragStart={(e) => e.preventDefault()}
+        className={height ? 'w-auto object-contain block pointer-events-none select-none' : 'h-8 sm:h-10 w-auto object-contain block pointer-events-none select-none'}
         style={
           height
             ? {
@@ -18,8 +30,10 @@ export default function FairmacsLogo({ height, className = '', style = {} }) {
                 maxHeight: '100%',
                 objectFit: 'contain',
                 display: 'block',
+                pointerEvents: 'none',
+                WebkitTouchCallout: 'none',
               }
-            : undefined
+            : { pointerEvents: 'none', WebkitTouchCallout: 'none' }
         }
       />
     </div>

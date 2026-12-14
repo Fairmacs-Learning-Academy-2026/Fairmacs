@@ -1,5 +1,4 @@
 import React from 'react';
-import FairmacsEmblem from '../FairmacsEmblem';
 import { SITE_CONTENT } from '../../content/site';
 import { usePrefersReducedMotion } from './motionHooks';
 
@@ -26,13 +25,18 @@ export default function LightGlassFooter({ onNavigate }) {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 pb-4 border-b border-[#1F2328]/10">
           {/* Brand & Contact */}
           <div className="md:col-span-6 space-y-2">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white border border-[#1F2328]/10 shrink-0">
-                <FairmacsEmblem size={19} fill="#0B5CAB" />
-              </span>
-              <div className="text-sm font-bold tracking-tight text-[#1F2328]">
-                {SITE_CONTENT.brand.name}
-              </div>
+            <div
+              className="flex items-center select-none"
+              onContextMenu={(e) => e.preventDefault()}
+              onDragStart={(e) => e.preventDefault()}
+              style={{ WebkitTouchCallout: 'none' }}
+            >
+              <img
+                src="/fairmacs-header-logo.png"
+                alt="FAIRMACS"
+                draggable={false}
+                className="h-7 sm:h-8 w-auto object-contain block pointer-events-none select-none"
+              />
             </div>
 
             <address className="not-italic space-y-1 text-xs sm:text-sm leading-snug text-[#4A5058]">

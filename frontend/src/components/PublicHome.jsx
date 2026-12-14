@@ -8,6 +8,7 @@ import AmbientBackground from './landing/AmbientBackground';
 import CursorLight from './landing/CursorLight';
 import LandingNav from './landing/LandingNav';
 import LandingHero from './landing/LandingHero';
+import PartnersLogoStrip from './landing/PartnersLogoStrip';
 import AboutAndVisionSection from './landing/AboutAndVisionSection';
 import ServicesGridSection from './landing/ServicesGridSection';
 import ExpertiseHowPrinciplesSection from './landing/ExpertiseHowPrinciplesSection';
@@ -66,6 +67,9 @@ export default function PublicHome() {
           onSignIn={goToLogin}
           onContinueLearning={goToDashboard}
         />
+
+        {/* Affiliations & Certifications Logo Strip */}
+        <PartnersLogoStrip />
 
         {/* Section 2: About the Academy & Section 3: Vision and Mission */}
         <AboutAndVisionSection />

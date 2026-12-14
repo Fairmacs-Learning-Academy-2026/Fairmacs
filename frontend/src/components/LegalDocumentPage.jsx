@@ -7,51 +7,51 @@ import LightGlassFooter from './landing/LightGlassFooter';
 
 const PRIVACY_SECTIONS = [
   {
-    title: '1. Scope & Purpose',
-    body: 'This Privacy Policy governs how Fairmacs Shipping & Transport Services Pvt. Ltd. ("Fairmacs", "we", "our") collects, processes, and safeguards personal and employment-related information within Fairmacs Learning Academy. Fairmacs Learning Academy is an enterprise learning and compliance platform operated for authorized employees, trainers, managers, and HR administrators.',
+    title: '1. Overview & Scope',
+    body: 'Fairmacs Shipping & Transport Services Pvt. Ltd. ("Fairmacs", "we", "our") is committed to protecting the privacy and personal information of visitors to our public website and authorized users of Fairmacs Learning Academy. This Privacy Policy explains how information is collected, used, and safeguarded in connection with our logistics information pages and corporate learning portal.',
   },
   {
-    title: '2. Information We Process',
-    body: 'We process official employee profile information (Employee ID, full name, corporate email, department, designation, reporting manager), optional emergency contact information submitted in your profile, course enrollments, lesson progress, assessment responses, earned certificates, and mandatory policy acknowledgement timestamps.',
+    title: '2. Information We Collect',
+    body: 'When you browse our public pages, you may view information about Fairmacs and our logistics services without creating an account. If you contact us with an enquiry, we collect only the contact details and message you choose to share. For authorized Fairmacs employees and learners who sign in to Fairmacs Learning Academy, we process basic work profile details along with course enrollments, learning progress, assessment results, and completion records.',
   },
   {
-    title: '3. Document Security, Watermarking & Cloud Storage',
-    body: 'Training manuals and corporate policy PDFs are stored in Fairmacs’ authorized enterprise Zoho WorkDrive environment using encrypted OAuth 2.0 credentials. When viewed in-browser, confidential documents dynamically display your name, Employee ID, and access timestamp as a security watermark to deter unauthorized external distribution.',
+    title: '3. How We Use Information',
+    body: 'We use this information solely to respond to public enquiries, deliver Fairmacs Learning Academy training programs, record course completions and certifications, support internal operational and compliance standards, and maintain the reliability and security of the portal.',
   },
   {
-    title: '4. Cookies, Local Storage & Analytics',
-    body: 'Fairmacs Learning Academy uses essential browser storage (JWT authentication tokens and cross-tab enrollment sync) required to keep your session secure. Optional analytics are activated only if you opt in via our cookie preference banner and are used solely to improve platform reliability and learning experience.',
+    title: '4. Cookies & Site Preferences',
+    body: 'The website uses essential session functionality needed to keep signed-in accounts working properly and to remember your cookie preference choices. Any optional site usage analytics are enabled only with your consent and are used strictly to improve user experience.',
   },
   {
-    title: '5. Data Sharing & Retention',
-    body: 'Learning and compliance records are accessible only to authorized reporting managers, trainers, and HR administrators on a strict role-based (RBAC) basis. Records are retained in accordance with Fairmacs human-resource governance, statutory audit requirements, and applicable Indian data protection laws (including the Digital Personal Data Protection Act, 2023).',
+    title: '5. Data Sharing, Confidentiality & Protection',
+    body: 'Fairmacs does not sell, rent, or trade personal information to third parties. Access to learner and company records is restricted to authorized Fairmacs personnel for legitimate business, training, and administrative purposes. We maintain appropriate organizational and security safeguards in line with applicable Indian data protection laws, including the Digital Personal Data Protection Act, 2023.',
   },
   {
-    title: '6. Employee Rights & Support',
-    body: 'Employees may review and update personal profile details directly under My Profile or request corrections to official employment records by contacting the Fairmacs HR & Learning Administration team.',
+    title: '6. Data Retention, Updates & Contact',
+    body: 'Information is retained only for as long as necessary to fulfill training, business, or legal obligations. Fairmacs may update this Privacy Policy from time to time as operational or regulatory needs evolve. For questions, corrections, or privacy requests, please contact Fairmacs Shipping & Transport Services Pvt. Ltd. at fla@fairmacs.com or at our Chennai office.',
   },
 ];
 
 const TERMS_SECTIONS = [
   {
-    title: '1. Authorized Access Only',
-    body: 'Access to Fairmacs Learning Academy is strictly restricted to active authorized personnel of Fairmacs Group entities using assigned corporate credentials. Sharing login credentials, attempting to access another user’s account, or bypassing role-based access controls is strictly prohibited.',
+    title: '1. Acceptance & Scope',
+    body: 'These Terms of Use govern your access to the public website and Fairmacs Learning Academy portal operated by Fairmacs Shipping & Transport Services Pvt. Ltd. ("Fairmacs"). By accessing or using this website, you agree to comply with these terms.',
   },
   {
-    title: '2. Confidentiality & Intellectual Property',
-    body: 'All courses, operational SOPs, freight and logistics guidelines, videos, assessments, trademarks, and watermarked policy documents hosted on Fairmacs Learning Academy are the confidential and proprietary property of Fairmacs Shipping & Transport Services Pvt. Ltd. Copying, screen-recording, redistributing, or publishing platform materials outside Fairmacs without written HR/Management authorization is prohibited.',
+    title: '2. Public Access & Authorized Accounts',
+    body: 'Public pages describing Fairmacs and our logistics services are available for general informational browsing. Access to Fairmacs Learning Academy training workspaces is restricted to authorized Fairmacs personnel, who are responsible for keeping their sign-in credentials confidential and using their accounts solely for authorized company learning.',
   },
   {
-    title: '3. Academic Integrity & Policy Acknowledgements',
-    body: 'Employees must complete assigned courses, quizzes, and mandatory policy acknowledgements personally and honestly. Electronic policy acknowledgements recorded in Fairmacs Learning Academy carry the same internal compliance standing as a signed physical acknowledgement.',
+    title: '3. Intellectual Property',
+    body: 'All content on this website, including the Fairmacs name, logo, service descriptions, training materials, text, and graphics, is the property of Fairmacs Shipping & Transport Services Pvt. Ltd. and is protected by applicable intellectual property laws. Materials may not be copied, modified, republished, or distributed for external or commercial use without prior written permission from Fairmacs.',
   },
   {
-    title: '4. Acceptable Platform Conduct',
-    body: 'Users must not upload malicious files, attempt unauthorized API requests, disrupt platform availability, or upload unlawful or non-business documents to employee or course storage.',
+    title: '4. Acceptable Use',
+    body: 'You agree to use this website only for lawful purposes and in a manner that does not interfere with its normal operation, security, or availability to other visitors and learners.',
   },
   {
-    title: '5. Platform Updates & Availability',
-    body: 'Fairmacs reserves the right to update curricula, compliance deadlines, security controls, and these Terms of Use at any time to reflect operational or regulatory requirements.',
+    title: '5. Updates, Disclaimers & Contact',
+    body: 'Fairmacs may update website content, service descriptions, learning resources, and these Terms of Use at any time without prior notice. Public service descriptions are provided for general information and do not by themselves constitute a binding commercial contract. For questions regarding these terms, please contact fla@fairmacs.com.',
   },
 ];
 
@@ -73,13 +73,17 @@ export default function LegalDocumentPage({ type = 'privacy' }) {
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="flex items-center text-left rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5CAB]"
+            onContextMenu={(e) => e.preventDefault()}
+            onDragStart={(e) => e.preventDefault()}
+            className="flex items-center text-left rounded-full select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5CAB]"
+            style={{ WebkitTouchCallout: 'none' }}
             aria-label="Fairmacs"
           >
             <img
               src="/fairmacs-header-logo.png"
               alt="FAIRMACS"
-              className="h-8 sm:h-10 w-auto object-contain block"
+              draggable={false}
+              className="h-8 sm:h-10 w-auto object-contain block pointer-events-none select-none"
             />
           </button>
 

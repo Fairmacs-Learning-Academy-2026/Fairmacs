@@ -45,6 +45,18 @@ const SERVICE_KEYWORDS = [
     summary:
       'Fairmacs Warehousing & Distribution provides open, covered, and temperature-controlled storage (bonded and non-bonded) near major seaports, airports, ICDs & SEZs — with 24x7 security, 3PL inventory visibility, and Just-In-Time distribution.',
   },
+  {
+    slug: 'coastal-cargo',
+    keywords: ['coastal', 'andaman', 'nicobar', 'east coast', '10000 dwt', 'construction material', 'bulk vessel'],
+    summary:
+      'Fairmacs Coastal Cargo Division has 26 years of experience moving goods (mainly construction material) and pioneered bulk vessels up to 10,000 DWT between the East Coast of India and the Andaman & Nicobar Islands.',
+  },
+  {
+    slug: 'vessel-chartering',
+    keywords: ['chartering', 'vessel charter', 'ship owner', 'roro', 'lashing', 'stowage', '3000 dwt', '12000 dwt', 'patrol vessel', 'interceptor'],
+    summary:
+      'Fairmacs Vessel Chartering operates multi-purpose vessels (3,000–12,000 DWT) across Southern Asia and the Andaman & Nicobar Islands, handling Breakbulk, Special Equipments, RORO & Project Cargo including patrol vessels for Indian Customs, RORO vehicles for the Indian Army, and pleasure boats.',
+  },
 ];
 
 function normalize(text) {

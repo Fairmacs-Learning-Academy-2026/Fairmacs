@@ -19,6 +19,8 @@ const ROUTE_LABELS = {
   '/services/customs-clearance': 'Custom Clearance',
   '/services/domestic-transportation': 'Domestic Transportation',
   '/services/warehousing-and-distribution': 'Warehousing & Distribution',
+  '/services/coastal-cargo': 'Coastal Cargo',
+  '/services/vessel-chartering': 'Vessel Chartering',
   '/courses': 'Browse Courses',
   '/login': 'Sign In',
   '/dashboard': 'Dashboard',

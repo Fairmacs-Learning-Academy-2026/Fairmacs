@@ -1,6 +1,5 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import FairmacsEmblem from '../FairmacsEmblem';
 import { SITE_CONTENT } from '../../content/site';
 
 const ROLE_DASHBOARD_LINKS = {
@@ -38,13 +37,6 @@ const ROLE_DASHBOARD_LINKS = {
   ],
 };
 
-const ROLE_LABELS = {
-  EMPLOYEE: 'Employee Workspace',
-  MANAGER: 'Manager Workspace',
-  TRAINER: 'Trainer Workspace',
-  HR_ADMIN: 'HR Administration',
-};
-
 export default function FairmacsFooter({
   role = 'EMPLOYEE',
   onNavigate,
@@ -52,7 +44,6 @@ export default function FairmacsFooter({
   const navigate = useNavigate();
   const normalizedRole = String(role || 'EMPLOYEE').toUpperCase();
   const workspaceLinks = ROLE_DASHBOARD_LINKS[normalizedRole] || ROLE_DASHBOARD_LINKS.EMPLOYEE;
-  const workspaceLabel = ROLE_LABELS[normalizedRole] || ROLE_LABELS.EMPLOYEE;
   const currentYear = new Date().getFullYear();
 
   const handleNavigate = (path) => {
@@ -82,13 +73,18 @@ export default function FairmacsFooter({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 pb-4 border-b border-[#E2E8F0]">
           {/* Brand & Contact */}
           <div className="md:col-span-5 space-y-2">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F2F7FC] border border-[#E2E8F0] shrink-0">
-                <FairmacsEmblem size={19} fill="#1677FF" />
-              </span>
-              <div className="text-sm font-bold tracking-tight text-[#172B4D]">
-                {SITE_CONTENT.brand.name} · <span className="font-medium text-[#475569]">{workspaceLabel}</span>
-              </div>
+            <div
+              className="flex items-center select-none"
+              onContextMenu={(e) => e.preventDefault()}
+              onDragStart={(e) => e.preventDefault()}
+              style={{ WebkitTouchCallout: 'none' }}
+            >
+              <img
+                src="/fairmacs-header-logo.png"
+                alt="FAIRMACS"
+                draggable={false}
+                className="h-7 sm:h-8 w-auto object-contain block pointer-events-none select-none"
+              />
             </div>
 
             <address className="not-italic space-y-1 text-xs sm:text-sm leading-snug text-[#475569]">

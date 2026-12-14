@@ -37,6 +37,18 @@ export const SITE_CONTENT = {
     signedInCta: 'Continue Learning',
   },
 
+  partners: [
+    { id: 'sla', src: '/images/partners/sla.webp', alt: 'Singapore Logistics Association' },
+    { id: 'aon', src: '/images/partners/aon.webp', alt: 'AeroOceanNetwork (AON)' },
+    { id: 'iso-27001', src: '/images/partners/iso-27001.webp', alt: 'ISO 27001:2005 UKAS Management Systems' },
+    { id: 'ffi', src: '/images/partners/ffi.webp', alt: 'Freight Forwarders Association' },
+    { id: 'wca', src: '/images/partners/wca.webp', alt: 'WCA — Leading the World in Logistics Partnering' },
+    { id: 'amtoi', src: '/images/partners/amtoi.webp', alt: 'AMTOI — Catalysing Multimodalism' },
+    { id: 'iata', src: '/images/partners/iata.webp', alt: 'IATA — International Air Transport Association' },
+    { id: 'iso-9001', src: '/images/partners/iso-9001.webp', alt: 'ISO 9001 Quality System Certification — DNV' },
+    { id: 'xlp', src: '/images/partners/xlp.webp', alt: 'XLP Projects Network' },
+  ],
+
   about: {
     headingLines: [
       'One company.',
@@ -124,6 +136,24 @@ export const SITE_CONTENT = {
         image: '/images/services/warehousing-distribution.jpg',
         imageAlt: 'Modern logistics warehouse interior with organized high-bay pallet racking',
         to: '/services/warehousing-and-distribution',
+      },
+      {
+        id: 'coastal-cargo',
+        title: 'Coastal Cargo',
+        description:
+          'Being a vessel operator, we have exhaustive knowledge and experience in handling Breakbulk, Special Equipments.',
+        image: '/images/services/coastal-cargo.jpg',
+        imageAlt: 'Coastal cargo vessel assisted by tugboats alongside dockside cranes and containers',
+        to: '/services/coastal-cargo',
+      },
+      {
+        id: 'vessel-chartering',
+        title: 'Vessel Chartering',
+        description:
+          'You can opt for dedicated platforms from the advantages related to shared surfaces, resources and equipment.',
+        image: '/images/services/vessel-chartering.jpg',
+        imageAlt: 'Chartered cargo vessel sailing across coastal waters at sunset',
+        to: '/services/vessel-chartering',
       },
     ],
   },
@@ -325,6 +355,40 @@ export const SITE_CONTENT = {
             'Our strong global freight-forwarding network is an added advantage while delivering customized supply-chain solutions.',
             '24x7 security systems in place at all of our facilities.',
             'Our aim is to help you rationalize your inventory levels thereby controlling your inventory carrying cost. We offer our customers complete warehousing & distribution services based on their Just In Time requirements.',
+          ],
+        },
+      ],
+    },
+    'coastal-cargo': {
+      slug: 'coastal-cargo',
+      title: 'Coastal Cargo',
+      subtitle: 'Bulk coastal trade between East Coast of India and Andaman & Nicobar Islands',
+      image: '/images/services/coastal-cargo.jpg',
+      imageAlt: 'Coastal cargo vessel assisted by tugboats alongside dockside cranes and containers',
+      introParagraphs: [
+        'Fairmacs Coastal Cargo Division has been involved in efficient and hassle-free transferring of goods from one location to another for the past 26 years. The goods have mainly constituted construction material. An interesting point here is that Fairmacs is a pioneer in chartering bulk vessels with the capacity to carry goods up to 10000 DWT between the East Coast of India and Andaman & Nicobar Islands. The prevailing practice was to carry goods in small vessels with the capacity ranging from 600 - 800 MT DWT.',
+        'Fairmacs takes pride in mentioning that it has been one of the major contributors to the development of the Andaman & Nicobar Islands. As far as these Islands are concerned the Company has been dominating the Coastal Trade.',
+      ],
+      sections: [],
+    },
+    'vessel-chartering': {
+      slug: 'vessel-chartering',
+      title: 'Vessel Chartering',
+      subtitle: 'Dedicated multi-purpose vessel chartering and project movements',
+      image: '/images/services/vessel-chartering.jpg',
+      imageAlt: 'Chartered cargo vessel sailing across coastal waters at sunset',
+      introParagraphs: [
+        'Fairmacs expertise in vessel Chartering helps clients to decide on suitable vessels based on the cargo and their requirements. With many Ship Owners and Ship Brokers as our long standing associates, we are able to identify and offer suitable available vessels at very short notice thus helping cargo owners to achieve their shipments at the earliest.',
+        'The Company in-house chartering team enables commercial operation of various mid sized multi purpose vessels in and around Southern Asian region with specialisation in operating vessels of sizes varying from 3000 DWT to 12000 DWT to serve the Andaman & Nicobar Islands.',
+        'Being a vessel operator, we have exhaustive knowledge and experience in handling Breakbulk, Special Equipments (which involves optimising the stowage of cargo and thus reducing the Slot Loss / wastage of space & providing appropriate Lashing points), RORO & Project Cargo Movements.',
+      ],
+      sections: [
+        {
+          heading: 'Recent Projects Handled',
+          bullets: [
+            'Patrol Vessels and Interceptor crafts for Indian Customs',
+            'RORO vehicles for Indian Army to Andamans',
+            'Pleasure Boats to Bangladesh & India',
           ],
         },
       ],
