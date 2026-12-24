@@ -173,7 +173,11 @@ The frontend is built on **React 19** with **Vite 8**, prioritizing responsive d
 ## 5. Data Architecture & Persistence (PostgreSQL / Flyway)
 
 - **PostgreSQL (Supabase Cloud):** Multi-region relational database with connection pooling and SSL encryption in transit (`sslmode=require`).
-- **Flyway Database Migrations:** Versioned SQL migrations (`src/main/resources/db/migration/`) maintain schema parity across local development, staging, and production.
+- **Flyway Database Migrations:** Versioned schema-agnostic SQL migrations `V1`–`V19` (`src/main/resources/db/migration/`) maintain schema parity across local development, CI disposable schemas, staging, and production:
+  - `V16`: `system_settings` table.
+  - `V17`: `notifications` composite index (`idx_notifications_recipient_read_created`).
+  - `V18`: Sets `search_path = ''` on `prevent_policy_acknowledgement_modification()`.
+  - `V19`: Enables Row Level Security (RLS) with default-deny (no PostgREST policies) on the 16 public tables flagged by Supabase Security Advisor. Spring Boot JDBC connects via the `postgres` role and bypasses RLS.
 - **Key Tables:**
   - `users`: Core workforce identity and role metadata.
   - `departments`: Operational divisions and hierarchy.

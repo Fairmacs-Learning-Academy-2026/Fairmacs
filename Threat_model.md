@@ -103,6 +103,7 @@ flowchart TD
 | `A-05` | **Certificate Verification Engine & Serial Numbers:** Official proof of compliance. | **High** |
 | `A-06` | **Assessment Questions & Passing Logic:** Integrity of corporate examinations. | **High** |
 | `A-07` | **Proprietary Course Documents:** Commercial freight guidelines in Zoho WorkDrive. | **Medium** |
+| `A-08` | **Public PostgREST Exposure:** Prevented by enabling Row Level Security (RLS) with default-deny (no policies) across all `public` tables (`V19`) and pinning `search_path = ''` on `prevent_policy_acknowledgement_modification()` (`V18`). | **High** |
 
 ### 3.2 Threat Actor Profiles
 1. **Unauthenticated Internet Attacker:** Script kiddie or automated bot scanning for open endpoints, exposed `.env` files, or known Spring Boot CVEs.

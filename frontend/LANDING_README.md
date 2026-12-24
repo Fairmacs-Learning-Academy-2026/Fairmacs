@@ -6,7 +6,7 @@
 cd r:\lms\frontend
 npm run dev        # Starts Vite dev server at http://localhost:5173
 npm run lint       # Runs Oxlint static analysis
-npm test           # Runs all 23 LMS regression suites
+npm test           # Runs all 26 LMS regression suites
 node test-bright-glassmorphic-landing.js   # Verifies daylight-only & skill constraints
 npm run build      # Builds production bundle into frontend/dist
 ```
@@ -15,9 +15,14 @@ npm run build      # Builds production bundle into frontend/dist
 
 ## 2. Where to Edit Copy & Toggle Sections (Single File)
 
-All landing page text, tracks, interactive playground drills, outcome counters, FAQs, contact details, and section toggles live in **one pure JavaScript file**:
+All landing page text, services, partner logos, FAQs, contact details (`No. 8, 34th Street, Ashok Nagar, Chennai – 600083.`), and section toggles live in **one pure JavaScript file**:
 
 - **`frontend/src/content/site.js`** (`SITE_CONTENT`)
+
+### Public Service Pages & Assistant
+- Public service detail pages are served without login at `/services/:slug` (Air Freight, Sea Freight, Project Cargo, Customs Clearance, Domestic Transportation, Warehousing and Distribution, Coastal Cargo, and Vessel Chartering).
+- The public landing page includes the interactive Fairmacs Learning Academy AI Assistant (`POST /api/public/chat`).
+- Partner logos and the brand logo have save/copy interactions disabled in the UI.
 
 ### Feature Flags (`SITE_CONTENT.flags`)
 - `showDivisionsMarquee` (`true`) — Marquee of Fairmacs' 10 operational divisions.

@@ -108,6 +108,8 @@ This checklist is mandatory prior to promoting any release candidate of **Fairma
 - [ ] **HTTPS / TLS 1.3 Enforced:** Production reverse proxy (NGINX / Cloudflare) redirects all HTTP traffic to HTTPS.
 - [ ] **Strict CORS Whitelist:** `corsConfigurationSource` whitelists only designated corporate client domains. No wildcard `*` origins allowed when credentials are true.
 - [ ] **Database Connection Security:** Supabase connection string specifies `sslmode=require` or `sslmode=verify-full`.
+- [x] **Database Row Level Security (RLS):** All `public` tables have RLS enabled with default-deny (no PostgREST policies) via `V19`, blocking direct PostgREST access while Spring Boot JDBC operates normally.
+- [x] **Immutable Trigger `search_path` Hardening:** `prevent_policy_acknowledgement_modification()` sets `search_path = ''` (`V18`).
 - [ ] **Security Headers Configured:** Ingress proxy serves:
   - `Strict-Transport-Security: max-age=31536000; includeSubDomains`
   - `X-Content-Type-Options: nosniff`

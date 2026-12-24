@@ -212,6 +212,10 @@ Zoho OAuth refresh tokens grant ongoing access to cloud files. In `ZohoOAuthServ
 - **Tag:** 128-bit GCM authentication tag guarantees ciphertext integrity against tampering.
 - Stored as `Base64(IV + CipherText)` in the `zoho_oauth_tokens` table.
 
+### 5.3 Database Layer Protection (Supabase PostgreSQL)
+- **Row Level Security (RLS):** Enabled across all tables in the `public` schema with **default-deny** (no PostgREST policies) via `V19`, preventing direct `anon` / `authenticated` PostgREST access while Spring Boot JDBC continues operating via the `postgres` role.
+- **Function `search_path` Hardening:** `prevent_policy_acknowledgement_modification()` sets `search_path = ''` (`V18`) to eliminate role-mutable search path risk.
+
 ---
 
 ## 6. Cloud Integration & Document Streaming Security

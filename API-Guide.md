@@ -407,3 +407,27 @@ Accept: application/json
 - **Route:** `GET /api/manager/policies/reports/departments/export`
 - **Access:** `MANAGER`
 - **Response:** Scoped `.xlsx` export for manager's authorized team hierarchy.
+
+---
+
+## 19. Training Reminders & Public Assistant Endpoints
+
+### 19.1 Send Employee Training Reminder
+- **Route:** `POST /api/manager/reports/employee/{userId}/remind`
+- **Access:** `MANAGER` (own department), `TRAINER`, `HR_ADMIN`, `SUPER_ADMIN`
+- **Response:** Dispatches an in-app training reminder notification to the employee.
+
+### 19.2 Send Course Incomplete Reminders
+- **Route:** `POST /api/manager/reports/course/{courseId}/remind-incomplete`
+- **Access:** `MANAGER` (own department), `TRAINER`, `HR_ADMIN`, `SUPER_ADMIN`
+- **Response:** Dispatches reminders to all non-completed learners enrolled in the course.
+
+### 19.3 Send Department Course Reminder
+- **Route:** `POST /api/departments/{departmentId}/courses/{courseId}/employees/{userId}/remind`
+- **Access:** `HR_ADMIN`, `MANAGER`
+- **Response:** Sends a department-scoped course reminder to the enrolled employee.
+
+### 19.4 Public AI Assistant Chat
+- **Route:** `POST /api/public/chat`
+- **Access:** Public
+- **Response:** Answers visitor questions about Fairmacs Learning Academy, services, shipping basics, and enquiries.

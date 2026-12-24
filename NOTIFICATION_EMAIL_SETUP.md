@@ -3,7 +3,7 @@
 ## 1. Current Operational Status
 
 - **In-App Notification Centre**: **ENABLED & ACTIVE**
-  - All LMS events (course assignments, deadline reminders, overdue escalations, module completions, quiz unlocks, assessment results/retakes, certificate issuance, manager team compliance alerts, and HR/Admin operational alerts) are persisted in PostgreSQL (`notifications` table) and delivered immediately in the Fairmacs LMS web interface.
+  - All LMS events (course assignments, deadline reminders, overdue escalations, manual training/course reminders triggered by Managers, Trainers, and HR/Admins, module completions, quiz unlocks, assessment results/retakes, certificate issuance, manager team compliance alerts, and HR/Admin operational alerts) are persisted in PostgreSQL (`notifications` table, indexed via `V17` `idx_notifications_recipient_read_created`) and delivered immediately in the Fairmacs LMS web interface.
 - **Zoho Email Notification Channel**: **PREPARED & DISABLED BY DEFAULT**
   - Default configuration: `app.notifications.email.enabled=false` (`NOTIFICATION_EMAIL_ENABLED=false`).
   - The backend starts, runs, and processes all in-app notifications without requiring any Zoho SMTP or Zoho ZeptoMail credentials.

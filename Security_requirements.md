@@ -87,7 +87,7 @@ Each requirement is tagged with a unique identifier and categorized according to
 - **SR-RBAC-02 (Horizontal Privilege Enforcement - IDOR Defense):** A Manager **MUST ONLY** access training transcripts for employees within their assigned reporting line or department. Cross-departmental unauthorized IDOR inspection must be rejected with `403 Forbidden`.
 - **SR-RBAC-03 (Server-Authoritative Quiz Evaluation):** Quiz questions and options sent to the browser **MUST NOT** include answer keys or grading booleans. Quiz scores **MUST** be computed exclusively on the backend.
 - **SR-RBAC-04 (Curriculum Access Control):** Unpublished course drafts **MUST NOT** be accessible via the public or employee course catalog.
-- **SR-RBAC-05 (Default Deny Stance):** In `SecurityConfig.java`, all API paths not explicitly declared as public (`/api/auth/**`, `/api/certificates/verify/**`, `/api/integrations/zoho/callback`) **MUST** require authentication (`anyRequest().authenticated()`).
+- **SR-RBAC-05 (Default Deny Stance):** In `SecurityConfig.java`, all API paths not explicitly declared as public (`/api/auth/**`, `/api/certificates/verify/**`, `/api/integrations/zoho/callback`, `/api/public/chat`) **MUST** require authentication (`anyRequest().authenticated()`).
 
 ---
 
@@ -97,6 +97,7 @@ Each requirement is tagged with a unique identifier and categorized according to
 - **SR-CRYPTO-02 (OAuth Token Encryption at Rest):** Third-party refresh tokens (specifically Zoho WorkDrive OAuth refresh tokens) stored in the `zoho_oauth_tokens` table **MUST** be encrypted at rest using **AES-256-GCM** with a dynamic, cryptographically secure 12-byte initialization vector (IV) per entry.
 - **SR-CRYPTO-03 (Zero-Credential Repository Rule):** Source code committed to version control **MUST NOT** contain database passwords, API keys, JWT secret keys, or private certificates. All sensitive values must be injected via runtime environment variables.
 - **SR-CRYPTO-04 (Database Connection Security):** PostgreSQL connections to Supabase **MUST** require `sslmode=require` or `sslmode=verify-full`.
+- **SR-CRYPTO-05 (Database Row Level Security & Function Hardening):** All `public` schema tables **MUST** have Row Level Security (RLS) enabled with default-deny (no PostgREST policies, `V19`), and database trigger functions **MUST** pin `search_path` (`V18` sets `search_path = ''` on `prevent_policy_acknowledgement_modification()`).
 
 ---
 

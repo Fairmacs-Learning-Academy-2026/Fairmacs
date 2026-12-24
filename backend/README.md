@@ -24,8 +24,8 @@
 - **Runtime:** Java 17 (Eclipse Temurin)
 - **Persistence & ORM:** Spring Data JPA / Hibernate 6.x
 - **Database Engine:** PostgreSQL (Supabase Cloud with SSL & Connection Pooling)
-- **Database Migrations:** Flyway 10.x
-- **Security & RBAC:** Spring Security 6 with JJWT (io.jsonwebtoken 0.11.5)
+- **Database Migrations:** Flyway 9.22.3 (V1–V19, schema-agnostic migrations compatible with disposable CI schemas)
+- **Security & RBAC:** Spring Security 6 with JJWT (io.jsonwebtoken 0.12.3)
 - **Document & PDF Generation:** OpenPDF 1.3.39 (iText fork) with Dynamic Rotated Watermarking
 - **Office Document Processing:** Apache POI 5.4.1 / POI-OOXML (Excel batch imports & styled policy reports)
 - **Cloud Document Storage:** Zoho WorkDrive REST API (OAuth 2.0 with AES-256-GCM token encryption)
@@ -263,6 +263,14 @@ backend/
 | `GET` | `/api/hr/employees` | HR Admin | List workforce members and statuses |
 | `POST` | `/api/hr/employees/import` | HR Admin | Batch import employees via Excel spreadsheet |
 | `GET` | `/api/reports/manager/team-summary` | Manager | Scoped team compliance and completion report |
+| `POST` | `/api/manager/reports/employee/{userId}/remind` | Manager, Trainer, HR Admin, Super Admin | Send training reminder notification to an employee |
+| `POST` | `/api/manager/reports/course/{courseId}/remind-incomplete` | Manager, Trainer, HR Admin, Super Admin | Send reminders to all incomplete learners enrolled in a course |
+| `POST` | `/api/departments/{departmentId}/courses/{courseId}/employees/{userId}/remind` | HR Admin, Manager | Send a department-scoped course reminder to an employee |
+
+### 8.7 Public AI Assistant (`/api/public`)
+| Method | Endpoint | Access | Description |
+|:---|:---|:---|:---|
+| `POST` | `/api/public/chat` | Public | Landing page Fairmacs Learning Academy AI assistant |
 
 ---
 
@@ -288,4 +296,5 @@ mvn test -Dtest=HrAdminDepartmentAnalyticsTest
 - **Zero-Credential-in-Code Policy:** All secrets (`JWT_SECRET`, database passwords, Zoho tokens) are loaded from runtime environment variables.
 - **Container Isolation:** The production container runs under unprivileged UID 1001 with restricted system capabilities.
 - **Stateless Bearer Tokens:** Scalable authorization token validation without server-side session overhead.
-- **Tamper-Resistant Logs:** Critical administrative actions, policy agreements, and quiz evaluations produce immutable database audit entries.
+- **Tamper-Resistant Logs:** Critical administrative actions, policy agreements, and quiz evaluations produce immutable database audit entries. The `prevent_policy_acknowledgement_modification()` trigger function sets `search_path = ''` (`V18`).
+- **Database Row Level Security (RLS):** All `public` tables have RLS enabled with default-deny (no PostgREST policies) via `V19` and prior configuration; Spring Boot JDBC continues to operate normally.

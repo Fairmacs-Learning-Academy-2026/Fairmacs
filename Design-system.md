@@ -186,3 +186,13 @@ To guarantee intellectual property security without degrading document readabili
 2. **Visible Focus Rings:** All buttons, interactive rows, and form controls exhibit a `2px` focus outline with a `2px` offset.
 3. **Screen Reader Semantic Roles:** Modals enforce `role="dialog"`, `aria-modal="true"`, and label references via `aria-labelledby`.
 4. **Keyboard Trap Prevention:** Modal dialogs intercept `Tab` navigation to circulate focus within the active overlay until dismissed.
+
+---
+
+## 12. Public Landing Page, Services & Unified Footer Standards
+
+- **Daylight-Only Glassmorphism:** The public landing page uses warm light surfaces (`#FBF8F3` / `#F4F1EC`) with soft mesh washes and translucent glass panels (`landing-glass.css`), with no dark theme.
+- **Public Service Pages (`/services/:slug`):** Dedicated unauthenticated pages present Fairmacs' services (Air Freight, Sea Freight, Project Cargo, Customs Clearance, Domestic Transportation, Warehousing and Distribution, Coastal Cargo, and Vessel Chartering).
+- **Interactive Navigation & Popovers:** Header notification and profile popovers close automatically on outside click.
+- **Asset Protection:** Save and copy interactions are disabled on the Fairmacs brand logo and partner logos.
+- **Unified Footer Contact Details:** All footer surfaces display the Fairmacs Shipping & Transport Services Pvt. Ltd. contact block (`No. 8, 34th Street, Ashok Nagar, Chennai – 600083.`, `fla@fairmacs.com`, `Fairmacs.com`) with role workspace labels removed.
