@@ -1,5 +1,6 @@
 import { API_BASE_URL as SHARED_API_BASE_URL, authFetch } from '../utils/apiConfig';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import {
@@ -17,7 +18,13 @@ import {
   BookMarked,
   BarChart2,
   Clock3,
+  FileText,
+  ExternalLink,
+  Loader2,
+  X,
 } from 'lucide-react';
+import { enrollmentService } from '../services/enrollmentService';
+import CertificateViewer from './CertificateViewer';
 
 const API_BASE_URL = SHARED_API_BASE_URL;
 
@@ -177,6 +184,152 @@ export default function DepartmentDetails() {
 
   const handleViewCourse = (courseId) => {
     navigate(`/hr/departments/${departmentId}/courses/${courseId}`);
+  };
+
+  const [openMenu, setOpenMenu] = useState(null);
+  const [transcriptState, setTranscriptState] = useState({
+    open: false,
+    loading: false,
+    error: '',
+    employee: null,
+    transcript: null,
+  });
+  const [certsState, setCertsState] = useState({
+    open: false,
+    loading: false,
+    error: '',
+    employee: null,
+    certificates: [],
+  });
+  const [activeCertificateId, setActiveCertificateId] = useState(null);
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    if (!openMenu) return undefined;
+
+    const closeOnOutside = (event) => {
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        setOpenMenu(null);
+      }
+    };
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setOpenMenu(null);
+    };
+    const closeOnScroll = () => setOpenMenu(null);
+
+    document.addEventListener('mousedown', closeOnOutside);
+    document.addEventListener('touchstart', closeOnOutside, { passive: true });
+    document.addEventListener('keydown', closeOnEscape);
+    window.addEventListener('scroll', closeOnScroll, true);
+
+    return () => {
+      document.removeEventListener('mousedown', closeOnOutside);
+      document.removeEventListener('touchstart', closeOnOutside);
+      document.removeEventListener('keydown', closeOnEscape);
+      window.removeEventListener('scroll', closeOnScroll, true);
+    };
+  }, [openMenu]);
+
+  const handleToggleMenu = (event, emp) => {
+    event.stopPropagation();
+    const empKey = emp.id || emp.employeeId;
+    if ((openMenu?.emp?.id || openMenu?.emp?.employeeId) === empKey) {
+      setOpenMenu(null);
+      return;
+    }
+    const rect = event.currentTarget.getBoundingClientRect();
+    const estimatedHeight = 160;
+    const openUp = window.innerHeight - rect.bottom < estimatedHeight && rect.top > estimatedHeight;
+    setOpenMenu({
+      emp,
+      top: openUp ? rect.top - 6 : rect.bottom + 6,
+      right: Math.max(12, window.innerWidth - rect.right),
+      openUp,
+    });
+  };
+
+  const handleViewTranscript = async (emp) => {
+    setOpenMenu(null);
+    const targetId = emp.id || emp.userId;
+    setTranscriptState({
+      open: true,
+      loading: true,
+      error: '',
+      employee: emp,
+      transcript: null,
+    });
+    try {
+      const response = await authFetch(
+        `${API_BASE_URL}/manager/reports/employee/${encodeURIComponent(targetId)}`
+      );
+      if (!response.ok) {
+        let message = `Unable to load training transcript (${response.status}).`;
+        try {
+          const body = await response.json();
+          message = body?.message || body?.error || message;
+        } catch {
+          // ignore parse errors
+        }
+        throw new Error(message);
+      }
+      const transcript = await response.json();
+      setTranscriptState({
+        open: true,
+        loading: false,
+        error: '',
+        employee: emp,
+        transcript,
+      });
+    } catch (err) {
+      setTranscriptState({
+        open: true,
+        loading: false,
+        error: err.message || 'Unable to load training transcript.',
+        employee: emp,
+        transcript: null,
+      });
+    }
+  };
+
+  const handleViewCertificates = async (emp) => {
+    setOpenMenu(null);
+    const targetId = emp.id || emp.userId;
+    setCertsState({
+      open: true,
+      loading: true,
+      error: '',
+      employee: emp,
+      certificates: [],
+    });
+    try {
+      const certs = await enrollmentService.getUserCertificates(targetId);
+      const list = Array.isArray(certs) ? certs : [];
+      if (list.length === 1) {
+        setCertsState((prev) => ({ ...prev, open: false, loading: false, certificates: list }));
+        setActiveCertificateId(list[0].certificateId || list[0].id);
+        return;
+      }
+      setCertsState({
+        open: true,
+        loading: false,
+        error: '',
+        employee: emp,
+        certificates: list,
+      });
+    } catch (err) {
+      setCertsState({
+        open: true,
+        loading: false,
+        error: err.message || 'Unable to load employee certificates.',
+        employee: emp,
+        certificates: [],
+      });
+    }
+  };
+
+  const handleManageInDirectory = () => {
+    setOpenMenu(null);
+    navigate('/hr/employees');
   };
 
   return (
@@ -459,8 +612,12 @@ export default function DepartmentDetails() {
                               <td className="px-2 py-3 text-right">
                                 <button
                                   type="button"
+                                  onClick={(e) => handleToggleMenu(e, emp)}
+                                  aria-haspopup="menu"
+                                  aria-expanded={(openMenu?.emp?.id || openMenu?.emp?.employeeId) === (emp.id || emp.employeeId)}
                                   className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
                                   title="Actions"
+                                  aria-label={`Actions for ${emp.name || 'employee'}`}
                                 >
                                   <MoreHorizontal className="h-4 w-4" />
                                 </button>
@@ -594,6 +751,274 @@ export default function DepartmentDetails() {
           </div>
         )}
       </main>
+
+      {/* PORTAL ACTIONS DROPDOWN */}
+      {openMenu &&
+        createPortal(
+          <div
+            ref={menuRef}
+            role="menu"
+            style={{
+              position: 'fixed',
+              top: openMenu.top,
+              right: openMenu.right,
+              transform: openMenu.openUp ? 'translateY(-100%)' : 'none',
+              zIndex: 1100,
+              minWidth: '230px',
+            }}
+            className="rounded-xl border border-slate-200 bg-white p-1.5 shadow-[0_12px_32px_rgba(15,23,42,0.14)]"
+          >
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => handleViewTranscript(openMenu.emp)}
+              className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[13px] font-semibold text-slate-800 transition hover:bg-slate-100"
+            >
+              <FileText className="h-4 w-4 text-[#0B5CAB]" />
+              View Transcript &amp; Progress
+            </button>
+
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => handleViewCertificates(openMenu.emp)}
+              className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[13px] font-semibold text-slate-800 transition hover:bg-slate-100"
+            >
+              <Award className="h-4 w-4 text-emerald-600" />
+              View Earned Certificates
+            </button>
+
+            <button
+              type="button"
+              role="menuitem"
+              onClick={handleManageInDirectory}
+              className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[13px] font-semibold text-slate-800 transition hover:bg-slate-100"
+            >
+              <ExternalLink className="h-4 w-4 text-slate-500" />
+              Manage in Employee Directory
+            </button>
+          </div>,
+          document.body
+        )}
+
+      {/* TRAINING TRANSCRIPT MODAL */}
+      {transcriptState.open &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[1040] flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs"
+            onClick={() => setTranscriptState((prev) => ({ ...prev, open: false }))}
+          >
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Employee Training Transcript"
+              onClick={(e) => e.stopPropagation()}
+              className="flex max-h-[88dvh] w-full max-w-[760px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+            >
+              <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
+                <div className="min-w-0">
+                  <h3 className="truncate text-[17px] font-extrabold text-slate-900">
+                    {transcriptState.employee?.name || 'Employee'} — Training Transcript
+                  </h3>
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    {transcriptState.employee?.employeeId || ''}
+                    {transcriptState.employee?.designation ? ` · ${transcriptState.employee.designation}` : ''}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setTranscriptState((prev) => ({ ...prev, open: false }))}
+                  aria-label="Close transcript"
+                  className="rounded-full p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              <div className="flex-1 overflow-y-auto p-6">
+                {transcriptState.loading && (
+                  <div className="flex items-center justify-center gap-2 py-12 text-sm font-semibold text-slate-500">
+                    <Loader2 className="h-5 w-5 animate-spin text-[#0B5CAB]" />
+                    Loading transcript...
+                  </div>
+                )}
+
+                {!transcriptState.loading && transcriptState.error && (
+                  <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm font-medium text-rose-700">
+                    {transcriptState.error}
+                  </div>
+                )}
+
+                {!transcriptState.loading && !transcriptState.error && transcriptState.transcript && (
+                  <div className="space-y-5">
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                      <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Completed</p>
+                        <p className="mt-1 text-lg font-extrabold text-slate-900">
+                          {transcriptState.transcript.completedCourses ?? 0} / {transcriptState.transcript.totalCourses ?? 0}
+                        </p>
+                      </div>
+                      <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Overall Progress</p>
+                        <p className="mt-1 text-lg font-extrabold text-[#0B5CAB]">
+                          {Math.round(transcriptState.transcript.overallProgress ?? 0)}%
+                        </p>
+                      </div>
+                      <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Average Score</p>
+                        <p className="mt-1 text-lg font-extrabold text-slate-900">
+                          {Math.round(transcriptState.transcript.averageScore ?? 0)}%
+                        </p>
+                      </div>
+                      <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Certificates</p>
+                        <p className="mt-1 text-lg font-extrabold text-emerald-600">
+                          {transcriptState.transcript.certificatesIssued ?? 0}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h4 className="mb-2.5 text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                        Course Records
+                      </h4>
+                      <div className="space-y-2.5">
+                        {(transcriptState.transcript.courses || []).length === 0 ? (
+                          <p className="text-sm text-slate-500">No course records found.</p>
+                        ) : (
+                          transcriptState.transcript.courses.map((record, idx) => (
+                            <div
+                              key={record.courseId || idx}
+                              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3"
+                            >
+                              <div className="min-w-0">
+                                <p className="truncate text-sm font-bold text-slate-900">
+                                  {record.courseTitle || record.title || 'Course'}
+                                </p>
+                                <p className="mt-0.5 text-xs text-slate-500">
+                                  Progress: {Math.round(record.progressPercent ?? 0)}%
+                                  {record.score !== null && record.score !== undefined
+                                    ? ` · Score: ${record.score}%`
+                                    : ''}
+                                  {record.completedDate ? ` · Completed: ${record.completedDate}` : ''}
+                                </p>
+                              </div>
+                              <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-slate-700">
+                                {String(record.status || 'NOT_STARTED').replace(/_/g, ' ')}
+                              </span>
+                            </div>
+                          ))
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
+
+      {/* EARNED CERTIFICATES MODAL */}
+      {certsState.open &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[1040] flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs"
+            onClick={() => setCertsState((prev) => ({ ...prev, open: false }))}
+          >
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Employee Earned Certificates"
+              onClick={(e) => e.stopPropagation()}
+              className="flex max-h-[88dvh] w-full max-w-[600px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+            >
+              <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
+                <div className="min-w-0">
+                  <h3 className="truncate text-[17px] font-extrabold text-slate-900">
+                    {certsState.employee?.name || 'Employee'} — Earned Certificates
+                  </h3>
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    {certsState.employee?.employeeId || ''}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setCertsState((prev) => ({ ...prev, open: false }))}
+                  aria-label="Close certificates"
+                  className="rounded-full p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              <div className="flex-1 overflow-y-auto p-6">
+                {certsState.loading && (
+                  <div className="flex items-center justify-center gap-2 py-10 text-sm font-semibold text-slate-500">
+                    <Loader2 className="h-5 w-5 animate-spin text-[#0B5CAB]" />
+                    Loading certificates...
+                  </div>
+                )}
+
+                {!certsState.loading && certsState.error && (
+                  <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm font-medium text-rose-700">
+                    {certsState.error}
+                  </div>
+                )}
+
+                {!certsState.loading && !certsState.error && certsState.certificates.length === 0 && (
+                  <p className="py-6 text-center text-sm text-slate-500">
+                    No certificates have been issued to this employee yet.
+                  </p>
+                )}
+
+                {!certsState.loading && !certsState.error && certsState.certificates.length > 0 && (
+                  <div className="space-y-2.5">
+                    {certsState.certificates.map((cert) => {
+                      const certId = cert.certificateId || cert.id;
+                      return (
+                        <div
+                          key={certId}
+                          className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3"
+                        >
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-bold text-slate-900">
+                              {cert.courseTitle || 'Course Certificate'}
+                            </p>
+                            <p className="mt-0.5 text-xs text-slate-500">
+                              ID: {certId}
+                              {cert.issuedDate ? ` · Issued: ${cert.issuedDate}` : ''}
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setCertsState((prev) => ({ ...prev, open: false }));
+                              setActiveCertificateId(certId);
+                            }}
+                            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#0B5CAB] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#08498A]"
+                          >
+                            <Award className="h-3.5 w-3.5" />
+                            View
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
+
+      {/* CERTIFICATE VIEWER MODAL */}
+      {activeCertificateId && (
+        <CertificateViewer
+          certificateId={activeCertificateId}
+          onClose={() => setActiveCertificateId(null)}
+        />
+      )}
     </div>
   );
 }

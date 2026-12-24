@@ -11,12 +11,16 @@ import com.fairmacs.lms.entity.Department;
 import com.fairmacs.lms.entity.Enrollment;
 import com.fairmacs.lms.entity.EnrollmentStatus;
 import com.fairmacs.lms.entity.EnrollmentType;
+import com.fairmacs.lms.entity.NotificationPriority;
+import com.fairmacs.lms.entity.NotificationType;
 import com.fairmacs.lms.entity.User;
+import com.fairmacs.lms.exception.ResourceNotFoundException;
 import java.time.LocalDate;
 import com.fairmacs.lms.repository.CourseRepository;
 import com.fairmacs.lms.repository.DepartmentRepository;
 import com.fairmacs.lms.repository.EnrollmentRepository;
 import com.fairmacs.lms.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,6 +39,9 @@ public class DepartmentService {
     private final UserRepository userRepository;
     private final EnrollmentRepository enrollmentRepository;
     private final CourseRepository courseRepository;
+
+    @Autowired(required = false)
+    private NotificationService notificationService;
 
     public DepartmentService(
             DepartmentRepository departmentRepository,
@@ -371,5 +378,60 @@ public class DepartmentService {
 
     private double round(double value) {
         return Math.round(value * 10.0) / 10.0;
+    }
+
+    @Transactional
+    public Map<String, Object> sendCourseReminder(Long departmentId, Long courseId, Long userId) {
+        Department department = departmentRepository.findById(departmentId)
+                .orElseThrow(() -> new ResourceNotFoundException("Department", "id", departmentId));
+        Course course = courseRepository.findById(courseId)
+                .orElseThrow(() -> new ResourceNotFoundException("Course", "id", courseId));
+        User employee = userRepository.findById(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("Employee", "id", userId));
+
+        if (department.getName() == null || employee.getDepartment() == null
+                || !department.getName().trim().equalsIgnoreCase(employee.getDepartment().trim())) {
+            throw new IllegalArgumentException("Employee does not belong to the selected department.");
+        }
+
+        Enrollment enrollment = enrollmentRepository.findByUserIdAndCourseId(userId, courseId)
+                .orElseThrow(() -> new ResourceNotFoundException("Enrollment", "userId/courseId", userId + "/" + courseId));
+
+        if (enrollment.getStatus() == EnrollmentStatus.COMPLETED) {
+            throw new IllegalStateException("Employee has already completed this course.");
+        }
+
+        String courseTitle = course.getTitle() != null ? course.getTitle() : "Assigned Course";
+        boolean isOverdue = enrollment.getDueDate() != null && enrollment.getDueDate().isBefore(LocalDate.now());
+        String priority = isOverdue ? NotificationPriority.HIGH : NotificationPriority.NORMAL;
+        String type = isOverdue ? NotificationType.COURSE_OVERDUE : NotificationType.COURSE_DUE_SOON;
+        String title = "Course Reminder: " + courseTitle;
+        String message = isOverdue
+                ? "Your assigned course \"" + courseTitle + "\" is overdue. Please complete it as soon as possible."
+                : "Friendly reminder to continue and complete your assigned course \"" + courseTitle + "\".";
+        String actionUrl = course.getCourseId() != null ? "/courses/" + course.getCourseId() : "/dashboard";
+
+        if (notificationService != null) {
+            notificationService.createNotificationSafely(
+                    employee.getId(),
+                    title,
+                    message,
+                    type,
+                    priority,
+                    "COURSE",
+                    String.valueOf(course.getId()),
+                    actionUrl,
+                    null,
+                    Map.of(
+                            "courseId", course.getId(),
+                            "departmentId", department.getId()
+                    )
+            );
+        }
+
+        return Map.of(
+                "success", true,
+                "message", "Reminder sent to " + (employee.getName() != null ? employee.getName() : "employee") + "."
+        );
     }
 }

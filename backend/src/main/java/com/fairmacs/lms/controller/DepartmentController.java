@@ -1,11 +1,13 @@
 package com.fairmacs.lms.controller;
 
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -69,6 +71,18 @@ public class DepartmentController {
     ) {
         return ResponseEntity.ok(
                 departmentService.getCourseEmployees(departmentId, courseId)
+        );
+    }
+
+    @PostMapping("/{departmentId}/courses/{courseId}/employees/{userId}/remind")
+    @PreAuthorize("hasAnyRole('HR_ADMIN','TRAINER','MANAGER')")
+    public ResponseEntity<Map<String, Object>> sendCourseReminder(
+            @PathVariable Long departmentId,
+            @PathVariable Long courseId,
+            @PathVariable Long userId
+    ) {
+        return ResponseEntity.ok(
+                departmentService.sendCourseReminder(departmentId, courseId, userId)
         );
     }
 }

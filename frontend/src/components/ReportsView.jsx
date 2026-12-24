@@ -33,7 +33,9 @@ import {
 
   Clock3,
 
-  Trophy
+  Trophy,
+
+  Bell
 
 } from 'lucide-react';
 
@@ -147,6 +149,76 @@ const ReportsView = ({ currentRole, embedded = false }) => {
   const [transcriptLoading, setTranscriptLoading] = useState(false);
 
   const [transcriptError, setTranscriptError] = useState('');
+  const [remindingKey, setRemindingKey] = useState('');
+  const [reportNotice, setReportNotice] = useState({ type: '', text: '' });
+
+  const handleRemindEmployee = async (employee) => {
+    const uid = employee?.userId;
+    if (!uid) return;
+    setRemindingKey(`emp-${uid}`);
+    setReportNotice({ type: '', text: '' });
+    try {
+      const response = await authFetch(
+        `${API_BASE_URL}/manager/reports/employee/${encodeURIComponent(uid)}/remind`,
+        {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          },
+        }
+      );
+      const body = await response.json().catch(() => null);
+      if (!response.ok) {
+        throw new Error(body?.message || body?.error || `Unable to send reminder (${response.status}).`);
+      }
+      setReportNotice({
+        type: 'success',
+        text: body?.message || `Training reminder sent to ${employee.name || 'employee'}.`,
+      });
+    } catch (err) {
+      setReportNotice({
+        type: 'error',
+        text: err.message || 'Unable to send training reminder.',
+      });
+    } finally {
+      setRemindingKey('');
+    }
+  };
+
+  const handleRemindCourseIncomplete = async (course) => {
+    const cid = course?.id ?? course?.courseDbId ?? course?.courseId;
+    if (!cid) return;
+    setRemindingKey(`course-${cid}`);
+    setReportNotice({ type: '', text: '' });
+    try {
+      const response = await authFetch(
+        `${API_BASE_URL}/manager/reports/course/${encodeURIComponent(cid)}/remind-incomplete`,
+        {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          },
+        }
+      );
+      const body = await response.json().catch(() => null);
+      if (!response.ok) {
+        throw new Error(body?.message || body?.error || `Unable to send reminders (${response.status}).`);
+      }
+      setReportNotice({
+        type: 'success',
+        text: body?.message || `Reminders sent for ${course.title || 'course'}.`,
+      });
+    } catch (err) {
+      setReportNotice({
+        type: 'error',
+        text: err.message || 'Unable to send course reminders.',
+      });
+    } finally {
+      setRemindingKey('');
+    }
+  };
 
 
 
@@ -2901,6 +2973,36 @@ const exportEmployeeReportToExcel = async (employee) => {
           marginBottom: '24px',
           overflow: 'hidden'
         }}>
+          {reportNotice.text && (
+            <div
+              role="status"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '10px',
+                marginBottom: '16px',
+                padding: '10px 14px',
+                borderRadius: '10px',
+                fontSize: '13px',
+                fontWeight: 600,
+                background: reportNotice.type === 'error' ? '#fef2f2' : '#f0fdf4',
+                border: `1px solid ${reportNotice.type === 'error' ? '#fecaca' : '#bbf7d0'}`,
+                color: reportNotice.type === 'error' ? '#991b1b' : '#166534',
+              }}
+            >
+              <span>{reportNotice.text}</span>
+              <button
+                type="button"
+                onClick={() => setReportNotice({ type: '', text: '' })}
+                aria-label="Dismiss notice"
+                style={{ border: 'none', background: 'transparent', cursor: 'pointer', color: 'inherit', display: 'flex' }}
+              >
+                <X size={14} />
+              </button>
+            </div>
+          )}
+
           <div style={{
             display: 'flex',
             justifyContent: 'space-between',
@@ -3006,7 +3108,8 @@ const exportEmployeeReportToExcel = async (employee) => {
                     'Avg Score',
                     'Mandatory',
                     'Overdue',
-                    'Certificates'
+                    'Certificates',
+                    'Actions'
                   ].map((col) => (
                     <th
                       key={col}
@@ -3029,7 +3132,7 @@ const exportEmployeeReportToExcel = async (employee) => {
               <tbody>
                 {filteredCourses.length === 0 ? (
                   <tr>
-                    <td colSpan={11} style={{ padding: '35px', textAlign: 'center', color: '#64748b' }}>
+                    <td colSpan={12} style={{ padding: '35px', textAlign: 'center', color: '#64748b' }}>
                       No courses match the selected filters.
                     </td>
                   </tr>
@@ -3095,6 +3198,50 @@ const exportEmployeeReportToExcel = async (employee) => {
                         </td>
                         <td style={{ padding: '14px', borderTop: '1px solid #edf2f7', fontWeight: 700, color: '#d97706' }}>
                           {cCerts}
+                        </td>
+                        <td style={{ padding: '14px', borderTop: '1px solid #edf2f7', whiteSpace: 'nowrap' }}>
+                          {(course.id ?? course.courseDbId ?? course.courseId) != null ? (
+                            <button
+                              type="button"
+                              onClick={() => handleRemindCourseIncomplete(course)}
+                              disabled={
+                                remindingKey === `course-${course.id ?? course.courseDbId ?? course.courseId}` ||
+                                (cEnrolled > 0 && cCompleted >= cEnrolled) ||
+                                cEnrolled === 0
+                              }
+                              title={
+                                cEnrolled === 0
+                                  ? 'No enrolled learners'
+                                  : cCompleted >= cEnrolled
+                                  ? 'All enrolled learners completed'
+                                  : 'Send reminder to incomplete learners'
+                              }
+                              style={{
+                                border: '1px solid #fde68a',
+                                borderRadius: '8px',
+                                padding: '7px 10px',
+                                background: cEnrolled === 0 || cCompleted >= cEnrolled ? '#f8fafc' : '#fffbeb',
+                                color: cEnrolled === 0 || cCompleted >= cEnrolled ? '#94a3b8' : '#b45309',
+                                borderColor: cEnrolled === 0 || cCompleted >= cEnrolled ? '#e2e8f0' : '#fde68a',
+                                fontSize: '11px',
+                                fontWeight: 700,
+                                cursor: cEnrolled === 0 || cCompleted >= cEnrolled ? 'not-allowed' : 'pointer',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '5px',
+                                whiteSpace: 'nowrap',
+                              }}
+                            >
+                              {remindingKey === `course-${course.id ?? course.courseDbId ?? course.courseId}` ? (
+                                <Loader2 size={13} style={{ animation: 'spin 1s linear infinite' }} />
+                              ) : (
+                                <Bell size={13} />
+                              )}
+                              {cEnrolled > 0 && cCompleted >= cEnrolled ? 'Completed' : 'Remind'}
+                            </button>
+                          ) : (
+                            '—'
+                          )}
                         </td>
                       </tr>
                     );
@@ -3427,6 +3574,36 @@ const exportEmployeeReportToExcel = async (employee) => {
                     <Download size={13} />
                     Export
                   </button>
+
+                  {employee.userId != null && (
+                    <button
+                      type="button"
+                      onClick={() => handleRemindEmployee(employee)}
+                      disabled={remindingKey === `emp-${employee.userId}`}
+                      style={{
+                        border: '1px solid #fde68a',
+                        borderRadius: '8px',
+                        padding: '8px 11px',
+                        background: '#fffbeb',
+                        color: '#b45309',
+                        fontSize: '11px',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '5px',
+                        whiteSpace: 'nowrap',
+                      }}
+                      title="Send training reminder notification"
+                    >
+                      {remindingKey === `emp-${employee.userId}` ? (
+                        <Loader2 size={13} style={{ animation: 'spin 1s linear infinite' }} />
+                      ) : (
+                        <Bell size={13} />
+                      )}
+                      Remind
+                    </button>
+                  )}
                 </div>
               </td>
 

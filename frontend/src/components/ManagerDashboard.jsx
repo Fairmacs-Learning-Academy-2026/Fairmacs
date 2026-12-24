@@ -1,12 +1,16 @@
 import { API_BASE_URL as SHARED_API_BASE_URL, authFetch } from '../utils/apiConfig';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import {
   Users,
   AlertCircle,
   AlertTriangle,
+  Award,
+  Bell,
   CheckCircle2,
   FileSpreadsheet,
+  FileText,
   BarChart2,
   TrendingUp,
   Search,
@@ -20,13 +24,17 @@ import {
   Clock,
   Compass,
   ArrowRight,
+  Loader2,
+  MoreHorizontal,
   Sparkles,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useEnrollmentStore } from '../stores/enrollmentStore';
 import AssignedLearningCarousel from './AssignedLearningCarousel';
 import UpcomingTrainingWidget from './dashboard/UpcomingTrainingWidget';
+import CertificateViewer from './CertificateViewer';
 import { courseService } from '../services/courseService';
+import { enrollmentService } from '../services/enrollmentService';
 import { formatCourseDuration } from '../utils/courseDuration';
 import { subscribeEnrollmentSync } from '../utils/enrollmentSync';
 
@@ -90,6 +98,129 @@ export default function ManagerDashboard({ onOpenVerifiedCertificate }) {
   const [transcript, setTranscript] = useState(null);
   const [transcriptLoading, setTranscriptLoading] = useState(false);
   const [transcriptError, setTranscriptError] = useState('');
+  const [openMenu, setOpenMenu] = useState(null);
+  const [actionNotice, setActionNotice] = useState({ type: '', text: '' });
+  const [remindingUserId, setRemindingUserId] = useState(null);
+  const [certsState, setCertsState] = useState({
+    open: false,
+    loading: false,
+    error: '',
+    member: null,
+    certificates: [],
+  });
+  const [activeCertificateId, setActiveCertificateId] = useState(null);
+  const actionMenuRef = useRef(null);
+
+  useEffect(() => {
+    if (!openMenu) return undefined;
+    const closeOnOutside = (event) => {
+      if (actionMenuRef.current && !actionMenuRef.current.contains(event.target)) {
+        setOpenMenu(null);
+      }
+    };
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setOpenMenu(null);
+    };
+    const closeOnScroll = () => setOpenMenu(null);
+
+    document.addEventListener('mousedown', closeOnOutside);
+    document.addEventListener('touchstart', closeOnOutside, { passive: true });
+    document.addEventListener('keydown', closeOnEscape);
+    window.addEventListener('scroll', closeOnScroll, true);
+    return () => {
+      document.removeEventListener('mousedown', closeOnOutside);
+      document.removeEventListener('touchstart', closeOnOutside);
+      document.removeEventListener('keydown', closeOnEscape);
+      window.removeEventListener('scroll', closeOnScroll, true);
+    };
+  }, [openMenu]);
+
+  const handleToggleActionMenu = (event, member) => {
+    event.stopPropagation();
+    if (openMenu?.member?.userId === member.userId) {
+      setOpenMenu(null);
+      return;
+    }
+    const rect = event.currentTarget.getBoundingClientRect();
+    const estimatedHeight = 160;
+    const openUp = window.innerHeight - rect.bottom < estimatedHeight && rect.top > estimatedHeight;
+    setOpenMenu({
+      member,
+      top: openUp ? rect.top - 6 : rect.bottom + 6,
+      right: Math.max(12, window.innerWidth - rect.right),
+      openUp,
+    });
+  };
+
+  const handleViewMemberCertificates = async (member) => {
+    setOpenMenu(null);
+    setActionNotice({ type: '', text: '' });
+    setCertsState({
+      open: true,
+      loading: true,
+      error: '',
+      member,
+      certificates: [],
+    });
+    try {
+      const certs = await enrollmentService.getUserCertificates(member.userId);
+      const list = Array.isArray(certs) ? certs : [];
+      if (list.length === 1) {
+        setCertsState((prev) => ({ ...prev, open: false, loading: false, certificates: list }));
+        setActiveCertificateId(list[0].certificateId || list[0].id);
+        return;
+      }
+      setCertsState({
+        open: true,
+        loading: false,
+        error: '',
+        member,
+        certificates: list,
+      });
+    } catch (err) {
+      setCertsState({
+        open: true,
+        loading: false,
+        error: err.message || 'Unable to load employee certificates.',
+        member,
+        certificates: [],
+      });
+    }
+  };
+
+  const handleSendTeamReminder = async (member) => {
+    setOpenMenu(null);
+    setActionNotice({ type: '', text: '' });
+    setRemindingUserId(member.userId);
+    try {
+      const token = getToken();
+      const response = await authFetch(
+        `${API_BASE_URL}/manager/reports/employee/${encodeURIComponent(member.userId)}/remind`,
+        {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          },
+        }
+      );
+      const body = await response.json().catch(() => null);
+      if (!response.ok) {
+        throw new Error(body?.message || body?.error || `Unable to send reminder (${response.status}).`);
+      }
+      setActionNotice({
+        type: 'success',
+        text: body?.message || `Training reminder sent to ${member.name || 'employee'}.`,
+      });
+    } catch (err) {
+      setActionNotice({
+        type: 'error',
+        text: err.message || 'Unable to send training reminder.',
+      });
+    } finally {
+      setRemindingUserId(null);
+    }
+  };
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [sortProgress, setSortProgress] = useState('none');
@@ -750,6 +881,36 @@ export default function ManagerDashboard({ onOpenVerifiedCertificate }) {
           </div>
         </div>
 
+        {actionNotice.text && (
+          <div
+            role="status"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '0.75rem',
+              marginBottom: '0.9rem',
+              padding: '0.6rem 0.85rem',
+              borderRadius: '10px',
+              fontSize: '0.82rem',
+              fontWeight: 600,
+              background: actionNotice.type === 'error' ? '#FEF2F2' : '#F0FDF4',
+              border: `1px solid ${actionNotice.type === 'error' ? '#FECACA' : '#BBF7D0'}`,
+              color: actionNotice.type === 'error' ? '#991B1B' : '#166534',
+            }}
+          >
+            <span>{actionNotice.text}</span>
+            <button
+              type="button"
+              onClick={() => setActionNotice({ type: '', text: '' })}
+              aria-label="Dismiss notice"
+              style={{ border: 'none', background: 'transparent', cursor: 'pointer', color: 'inherit', display: 'flex' }}
+            >
+              <X size={14} />
+            </button>
+          </div>
+        )}
+
         {loading ? (
           <div style={{ padding: '3rem 1rem', textAlign: 'center', color: '#64748B' }}>
             <RefreshCw size={24} className="spin" style={{ margin: '0 auto 0.6rem', color: '#0284C7' }} />
@@ -811,7 +972,7 @@ export default function ManagerDashboard({ onOpenVerifiedCertificate }) {
                     Status
                   </th>
                   <th style={{ padding: '0.75rem 0.9rem', fontSize: '0.76rem', color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em', textAlign: 'right' }}>
-                    Details
+                    Actions
                   </th>
                 </tr>
               </thead>
@@ -859,28 +1020,57 @@ export default function ManagerDashboard({ onOpenVerifiedCertificate }) {
                       {renderStatusBadge(member.status)}
                     </td>
                     <td style={{ padding: '0.85rem 0.9rem', textAlign: 'right' }}>
-                      <button
-                        type="button"
-                        onClick={() => openTranscript(member)}
-                        disabled={member.userId == null}
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '0.35rem',
-                          padding: '0.38rem 0.75rem',
-                          fontSize: '0.78rem',
-                          fontWeight: 650,
-                          borderRadius: '8px',
-                          border: '1px solid #CBD5E1',
-                          background: '#FFFFFF',
-                          color: '#0F172A',
-                          cursor: member.userId != null ? 'pointer' : 'not-allowed',
-                          transition: 'background 0.15s ease',
-                        }}
-                      >
-                        <BookOpen size={13} />
-                        <span>Transcript</span>
-                      </button>
+                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                        <button
+                          type="button"
+                          onClick={() => openTranscript(member)}
+                          disabled={member.userId == null}
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.35rem',
+                            padding: '0.38rem 0.75rem',
+                            fontSize: '0.78rem',
+                            fontWeight: 650,
+                            borderRadius: '8px',
+                            border: '1px solid #CBD5E1',
+                            background: '#FFFFFF',
+                            color: '#0F172A',
+                            cursor: member.userId != null ? 'pointer' : 'not-allowed',
+                            transition: 'background 0.15s ease',
+                          }}
+                        >
+                          <BookOpen size={13} />
+                          <span>Transcript</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={(e) => handleToggleActionMenu(e, member)}
+                          disabled={member.userId == null || remindingUserId === member.userId}
+                          aria-haspopup="menu"
+                          aria-expanded={openMenu?.member?.userId === member.userId}
+                          aria-label={`More actions for ${member.name || 'employee'}`}
+                          title="Actions"
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            padding: '0.4rem',
+                            borderRadius: '8px',
+                            border: '1px solid #CBD5E1',
+                            background: '#FFFFFF',
+                            color: '#475569',
+                            cursor: member.userId != null ? 'pointer' : 'not-allowed',
+                          }}
+                        >
+                          {remindingUserId === member.userId ? (
+                            <Loader2 size={15} style={{ animation: 'spin 1s linear infinite' }} />
+                          ) : (
+                            <MoreHorizontal size={15} />
+                          )}
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -1295,6 +1485,254 @@ export default function ManagerDashboard({ onOpenVerifiedCertificate }) {
             )}
           </section>
         </div>
+      )}
+      {/* =========================================================================
+          8. ROW ACTIONS DROPDOWN, CERTIFICATES MODAL & VIEWER
+         ========================================================================= */}
+      {openMenu &&
+        createPortal(
+          <div
+            ref={actionMenuRef}
+            role="menu"
+            style={{
+              position: 'fixed',
+              top: openMenu.top,
+              right: openMenu.right,
+              transform: openMenu.openUp ? 'translateY(-100%)' : 'none',
+              zIndex: 1100,
+              minWidth: '220px',
+              background: '#FFFFFF',
+              border: '1px solid #E2E8F0',
+              borderRadius: '12px',
+              padding: '0.35rem',
+              boxShadow: '0 12px 32px rgba(15, 23, 42, 0.14)',
+            }}
+          >
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                const m = openMenu.member;
+                setOpenMenu(null);
+                openTranscript(m);
+              }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.55rem',
+                width: '100%',
+                padding: '0.52rem 0.7rem',
+                border: 'none',
+                borderRadius: '8px',
+                background: 'transparent',
+                color: '#0F172A',
+                fontSize: '0.82rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                textAlign: 'left',
+              }}
+            >
+              <FileText size={15} color="#0B5CAB" />
+              View Transcript
+            </button>
+
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => handleViewMemberCertificates(openMenu.member)}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.55rem',
+                width: '100%',
+                padding: '0.52rem 0.7rem',
+                border: 'none',
+                borderRadius: '8px',
+                background: 'transparent',
+                color: '#0F172A',
+                fontSize: '0.82rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                textAlign: 'left',
+              }}
+            >
+              <Award size={15} color="#059669" />
+              View Earned Certificates
+            </button>
+
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => handleSendTeamReminder(openMenu.member)}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.55rem',
+                width: '100%',
+                padding: '0.52rem 0.7rem',
+                border: 'none',
+                borderRadius: '8px',
+                background: 'transparent',
+                color: '#0F172A',
+                fontSize: '0.82rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                textAlign: 'left',
+              }}
+            >
+              <Bell size={15} color="#D97706" />
+              Send Training Reminder
+            </button>
+          </div>,
+          document.body
+        )}
+
+      {certsState.open &&
+        createPortal(
+          <div
+            onClick={() => setCertsState((prev) => ({ ...prev, open: false }))}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              zIndex: 1040,
+              background: 'rgba(15, 23, 42, 0.42)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '1rem',
+            }}
+          >
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Employee Earned Certificates"
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                width: '100%',
+                maxWidth: '580px',
+                maxHeight: '88dvh',
+                display: 'flex',
+                flexDirection: 'column',
+                overflow: 'hidden',
+                background: '#FFFFFF',
+                borderRadius: '16px',
+                border: '1px solid #E2E8F0',
+                boxShadow: '0 24px 48px rgba(15, 23, 42, 0.18)',
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  padding: '1rem 1.25rem',
+                  borderBottom: '1px solid #F1F5F9',
+                }}
+              >
+                <div>
+                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0F172A' }}>
+                    {certsState.member?.name || 'Employee'} — Earned Certificates
+                  </h3>
+                  <p style={{ margin: '2px 0 0', fontSize: '0.76rem', color: '#64748B' }}>
+                    {certsState.member?.employeeId || ''}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setCertsState((prev) => ({ ...prev, open: false }))}
+                  aria-label="Close certificates"
+                  style={{ border: 'none', background: 'transparent', cursor: 'pointer', color: '#64748B', padding: '0.35rem' }}
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              <div style={{ flex: 1, overflowY: 'auto', padding: '1.25rem' }}>
+                {certsState.loading && (
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', padding: '2rem 0', color: '#64748B', fontSize: '0.86rem' }}>
+                    <Loader2 size={16} style={{ animation: 'spin 1s linear infinite' }} />
+                    Loading certificates...
+                  </div>
+                )}
+
+                {!certsState.loading && certsState.error && (
+                  <div style={{ padding: '0.75rem', borderRadius: '10px', background: '#FEF2F2', border: '1px solid #FECACA', color: '#991B1B', fontSize: '0.84rem' }}>
+                    {certsState.error}
+                  </div>
+                )}
+
+                {!certsState.loading && !certsState.error && certsState.certificates.length === 0 && (
+                  <p style={{ textAlign: 'center', color: '#64748B', fontSize: '0.86rem', padding: '1.5rem 0' }}>
+                    No certificates have been issued to this employee yet.
+                  </p>
+                )}
+
+                {!certsState.loading && !certsState.error && certsState.certificates.length > 0 && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+                    {certsState.certificates.map((cert) => {
+                      const certId = cert.certificateId || cert.id;
+                      return (
+                        <div
+                          key={certId}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            gap: '0.75rem',
+                            padding: '0.75rem 0.95rem',
+                            borderRadius: '12px',
+                            border: '1px solid #E2E8F0',
+                          }}
+                        >
+                          <div style={{ minWidth: 0 }}>
+                            <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#0F172A' }}>
+                              {cert.courseTitle || 'Course Certificate'}
+                            </div>
+                            <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '2px' }}>
+                              ID: {certId}
+                              {cert.issuedDate ? ` · Issued: ${cert.issuedDate}` : ''}
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setCertsState((prev) => ({ ...prev, open: false }));
+                              setActiveCertificateId(certId);
+                            }}
+                            style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '0.35rem',
+                              padding: '0.4rem 0.75rem',
+                              borderRadius: '8px',
+                              border: 'none',
+                              background: '#0B5CAB',
+                              color: '#FFFFFF',
+                              fontSize: '0.78rem',
+                              fontWeight: 700,
+                              cursor: 'pointer',
+                              flexShrink: 0,
+                            }}
+                          >
+                            <Award size={14} />
+                            View
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
+
+      {activeCertificateId && (
+        <CertificateViewer
+          certificateId={activeCertificateId}
+          onClose={() => setActiveCertificateId(null)}
+        />
       )}
     </div>
   );

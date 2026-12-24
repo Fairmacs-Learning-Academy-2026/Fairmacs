@@ -101,6 +101,9 @@ public class SecurityConfig {
                         // Employee training transcript endpoint enforces self / department / trainer / HR checks in ManagerReportsController
                         .requestMatchers(HttpMethod.GET, "/api/manager/reports/employee/**").hasAnyRole("EMPLOYEE", "MANAGER", "TRAINER", "HR_ADMIN")
 
+                        // Course and employee training reminders accessible to HR_ADMIN, TRAINER, MANAGER, SUPER_ADMIN
+                        .requestMatchers(HttpMethod.POST, "/api/manager/reports/employee/*/remind", "/api/manager/reports/course/*/remind-incomplete").hasAnyRole("MANAGER", "TRAINER", "HR_ADMIN", "SUPER_ADMIN")
+
                         // Manager Policies & Agreements restricted strictly to MANAGER
                         .requestMatchers("/api/manager/policies", "/api/manager/policies/**").hasRole("MANAGER")
 
