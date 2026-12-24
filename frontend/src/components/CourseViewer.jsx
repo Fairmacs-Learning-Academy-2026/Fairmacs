@@ -321,11 +321,17 @@ export default function CourseViewer({
     return () => { cancelled = true; };
   }, [course?.dbId, course?.courseDbId, course?.id, API_BASE_URL]);
 
-  // Poll unlock status from the backend and keep the countdown visually current.
+  // Poll unlock status from the backend and keep the countdown visually current only during an active cooldown.
+  const hasActiveCooldown = useMemo(
+    () => Object.values(quizUnlockStatuses).some(status => Boolean(status?.cooldownActive)),
+    [quizUnlockStatuses]
+  );
+
   useEffect(() => {
+    if (!hasActiveCooldown) return undefined;
     const timer = window.setInterval(() => setCountdownNow(Date.now()), 1000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [hasActiveCooldown]);
 
   useEffect(() => {
     let cancelled = false;
@@ -1705,8 +1711,13 @@ export default function CourseViewer({
     iframe.src = `https://www.youtube.com/embed/${activeYoutubeVideoId}?controls=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}&cc_load_policy=0${startParam}`;
     iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share';
     iframe.allowFullscreen = true;
+    iframe.setAttribute('width', '100%');
+    iframe.setAttribute('height', '100%');
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     Object.assign(iframe.style, {
+      position: 'absolute',
+      top: '0',
+      left: '0',
       width: '100%',
       height: '100%',
       display: 'block',

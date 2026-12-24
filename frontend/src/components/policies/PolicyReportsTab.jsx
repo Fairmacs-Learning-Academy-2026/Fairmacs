@@ -187,9 +187,6 @@ export default function PolicyReportsTab({
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight flex items-center gap-2">
             <span>Acknowledgement Reports & Tracking</span>
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-semibold">
-              Live Real-Time Data
-            </span>
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             Organization-wide compliance monitoring, department metrics, version performance, and historical audit logs.
