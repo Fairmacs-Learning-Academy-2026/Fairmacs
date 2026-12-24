@@ -15,7 +15,7 @@ export const SITE_CONTENT = {
 
   contact: {
     fullAddress:
-      '8, 34th Street, Ashok Nagar, Chennai – 600083.',
+      'No. 8, 34th Street, Ashok Nagar, Chennai – 600083.',
     email: 'fla@fairmacs.com',
     websiteLabel: 'Fairmacs.com',
     websiteUrl: 'https://fairmacs.com',

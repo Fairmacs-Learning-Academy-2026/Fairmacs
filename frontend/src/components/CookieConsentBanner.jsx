@@ -30,9 +30,6 @@ export default function CookieConsentBanner() {
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
-          <div className="mt-0.5 hidden sm:flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#BFE3FF]/75 text-[#0B5CAB]">
-            <ShieldCheck size={18} aria-hidden="true" />
-          </div>
           <p className="text-xs sm:text-sm leading-relaxed text-[#4A5058]">
             Fairmacs Learning Academy uses essential browser storage to keep employee sessions secure and optional analytics cookies to improve learning performance. Read our{' '}
             <Link

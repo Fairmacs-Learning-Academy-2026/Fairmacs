@@ -138,7 +138,7 @@ export default function FooterNavigation({
         </p>
         <address className="fairmacs-footer-contact-address">
           <span>Fairmacs Shipping &amp; Transport Services Pvt. Ltd.</span>
-          <span>8, 34th Street, Ashok Nagar, Chennai – 600083.</span>
+          <span>No. 8, 34th Street, Ashok Nagar, Chennai – 600083.</span>
           <a href="mailto:fla@fairmacs.com" className="fairmacs-footer-contact-email">
             fla@fairmacs.com
           </a>

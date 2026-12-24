@@ -44,7 +44,7 @@ public class PublicChatService {
             - Group: Fairmacs Group of Companies (founded in 1956; Logistics wing established in 1989).
             - Legal Entity: Fairmacs Shipping & Transport Services Pvt. Ltd.
             - Positioning: Experienced freight forwarders and consolidators with offices and dedicated partners worldwide, offering door-to-door services through one company and one system network.
-            - Address: 8, 34th Street, Ashok Nagar, Chennai – 600083.
+            - Address: No. 8, 34th Street, Ashok Nagar, Chennai – 600083.
             - Email: fla@fairmacs.com | Website: https://fairmacs.com
             - Leadership: Three full-time directors — Mr. S. R. Shete, Mr. Sunil R. Shete, and Mr. Anil P. Bakle — supported by dedicated professionals adapting to changing customer needs.
 

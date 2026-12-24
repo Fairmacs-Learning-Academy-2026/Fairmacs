@@ -153,7 +153,7 @@ export default function LegalDocumentPage({ type = 'privacy' }) {
             <div className="flex items-start gap-2.5">
               <MapPin size={16} className="mt-0.5 shrink-0 text-[#0B5CAB]" aria-hidden="true" />
               <span>
-                8, 34th Street, Ashok Nagar, Chennai – 600083.
+                No. 8, 34th Street, Ashok Nagar, Chennai – 600083.
               </span>
             </div>
             <div className="flex items-center gap-2.5">
