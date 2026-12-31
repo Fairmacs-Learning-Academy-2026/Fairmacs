@@ -23,7 +23,7 @@ export default function AboutAndVisionSection() {
               {SITE_CONTENT.about.paragraphs.map((paragraph, index) => (
                 <p
                   key={index}
-                  className="text-base leading-[1.65] text-[#4A5058]"
+                  className="text-base leading-[1.65] text-[#4A5058] text-justify"
                 >
                   {paragraph}
                 </p>

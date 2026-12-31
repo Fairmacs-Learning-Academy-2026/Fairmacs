@@ -28,7 +28,7 @@ export default function LandingHero({
             {SITE_CONTENT.hero.heading}
           </h1>
 
-          <p className="mt-5 text-base sm:text-lg leading-[1.6] text-[#4A5058] max-w-[70ch]">
+          <p className="mt-5 text-base sm:text-lg leading-[1.6] text-[#4A5058] max-w-[70ch] text-justify">
             {SITE_CONTENT.hero.paragraph}
           </p>
 

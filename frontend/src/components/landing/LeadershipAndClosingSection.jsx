@@ -25,7 +25,7 @@ export default function LeadershipAndClosingSection({
             <h2 id="fla-leadership-heading" className="fla-display-h2">
               {SITE_CONTENT.leadership.heading}
             </h2>
-            <p className="mt-5 text-base leading-[1.65] text-[#4A5058]">
+            <p className="mt-5 text-base leading-[1.65] text-[#4A5058] text-justify">
               {SITE_CONTENT.leadership.paragraph}
             </p>
           </div>
