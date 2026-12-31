@@ -1,5 +1,5 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import '../styles/landing-glass.css';
 import { SITE_CONTENT } from '../content/site';
 import { useAuth } from '../context/AuthContext';
@@ -19,7 +19,36 @@ import LandingChatbot from './landing/LandingChatbot';
 
 export default function PublicHome() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { isAuthenticated } = useAuth();
+
+  useEffect(() => {
+    const hashId = String(location.hash || '').replace(/^#/, '');
+    if (!hashId) return undefined;
+
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+
+    const scrollToTarget = () => {
+      const target = document.getElementById(hashId);
+      if (!target) return false;
+      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      return true;
+    };
+
+    let timeoutId;
+    const rafId = window.requestAnimationFrame(() => {
+      if (!scrollToTarget()) {
+        timeoutId = window.setTimeout(scrollToTarget, 80);
+      }
+    });
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      if (timeoutId) window.clearTimeout(timeoutId);
+    };
+  }, [location.hash, location.key]);
 
   const handleNavigate = (path) => {
     navigate(path);

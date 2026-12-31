@@ -3,6 +3,8 @@
  * Maps every public, role-specific, legal, and dynamic route to distinct SEO/browser metadata.
  */
 
+import { SITE_CONTENT } from '../content/site.js';
+
 export const BRAND_SUFFIX = 'Fairmacs Learning Academy';
 export const DEFAULT_PAGE_TITLE = 'Fairmacs Learning Academy — Enterprise Learning & Development Hub';
 export const DEFAULT_PAGE_DESCRIPTION =
@@ -140,6 +142,26 @@ export function resolvePageMeta(pathname = '/', context = {}) {
 
   if (STATIC_ROUTE_META[cleanPath]) {
     return STATIC_ROUTE_META[cleanPath];
+  }
+
+  // Dynamic public service detail pages: /services/:serviceSlug
+  const serviceMatch = cleanPath.match(/^\/services\/([^/]+)$/i);
+  if (serviceMatch) {
+    const slug = decodeURIComponent(serviceMatch[1]).toLowerCase();
+    const service = SITE_CONTENT.serviceDetails?.[slug];
+    if (service) {
+      const cardItem = SITE_CONTENT.services?.items?.find(
+        (item) => item.to?.toLowerCase() === `/services/${slug}`
+      );
+      const description =
+        cardItem?.description ||
+        service.introParagraphs?.[0] ||
+        `Explore ${service.title} capabilities and standards at ${BRAND_SUFFIX}.`;
+      return {
+        title: `${service.title} | ${BRAND_SUFFIX}`,
+        description,
+      };
+    }
   }
 
   // Dynamic course player: /courses/:courseId/learn

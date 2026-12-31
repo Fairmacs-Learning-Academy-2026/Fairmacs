@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { SITE_CONTENT } from '../../content/site';
 import { ease, usePrefersReducedMotion } from './motionHooks';
 
 export default function LandingNav({ onPrimaryCtaClick }) {
+  const navigate = useNavigate();
   const reduced = usePrefersReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -35,8 +37,8 @@ export default function LandingNav({ onPrimaryCtaClick }) {
     const target = document.getElementById(id);
     if (target) {
       target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
-    } else if (typeof window !== 'undefined') {
-      window.location.assign(`/#${id}`);
+    } else {
+      navigate(`/#${id}`);
     }
   };
 
