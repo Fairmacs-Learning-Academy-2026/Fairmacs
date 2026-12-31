@@ -51,16 +51,17 @@ export default function LandingNav({ onPrimaryCtaClick }) {
               transition: `opacity 420ms ${ease.out} 60ms, transform 420ms ${ease.out} 60ms`,
             }
       }
-      className="sticky top-0 z-40 w-full fla-safe-top px-4 sm:px-6"
+      className="sticky top-0 z-40 w-full fla-safe-top px-2 sm:px-3"
     >
       <div
-        className={`mx-auto max-w-[1200px] rounded-full border transition-all duration-300 ${
+        style={{ borderRadius: '18px' }}
+        className={`w-full rounded-[18px] border transition-all duration-300 ${
           scrolled
-            ? 'glass glass--strong px-4 sm:px-6 py-2.5 shadow-lg'
-            : 'glass px-4 sm:px-6 py-3'
+            ? 'glass glass--strong py-2.5 shadow-lg'
+            : 'glass py-3 shadow-sm'
         }`}
       >
-        <div className="flex items-center justify-between gap-3">
+        <div className="w-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
           {/* Brand Logo */}
           <button
             type="button"
@@ -111,7 +112,7 @@ export default function LandingNav({ onPrimaryCtaClick }) {
       {mobileOpen && (
         <div
           id="fla-mobile-nav-drawer"
-          className="lg:hidden mx-auto mt-2 max-w-[1200px] glass glass--strong rounded-3xl p-4 space-y-1.5"
+          className="lg:hidden mt-2 w-full glass glass--strong rounded-3xl p-4 space-y-1.5"
         >
           {SITE_CONTENT.navLinks.map((link) => (
             <button
